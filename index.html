@@ -1,0 +1,2895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>QuickList POS &amp; Daily Cash Tally</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Embedded Offline Stylesheet (mirrors Tailwind utilities for 100% offline use) -->
+  <style id="offline-tailwind-css">
+    *, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.inset-y-0{top:0px;bottom:0px}.left-0{left:0px}.m-auto{margin:auto}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-2\.5{margin-bottom:0.625rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-2{margin-top:0.5rem}.mt-2\.5{margin-top:0.625rem}.mt-3{margin-top:0.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mr-1\.5{margin-right:0.375rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-7{height:1.75rem}.max-h-72{max-height:18rem}.min-h-\[28px\]{min-height:28px}.min-h-\[32px\]{min-height:32px}.min-h-\[36px\]{min-height:36px}.min-h-\[38px\]{min-height:38px}.min-h-\[40px\]{min-height:40px}.min-h-\[42px\]{min-height:42px}.min-h-\[44px\]{min-height:44px}.min-h-screen{min-height:100vh}.min-h-\[26px\]{min-height:26px}.min-h-\[34px\]{min-height:34px}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-\[calc\(100\%-2rem\)\]{width:calc(100% - 2rem)}.w-full{width:100%}.w-7{width:1.75rem}.min-w-\[36px\]{min-width:36px}.min-w-0{min-width:0px}.min-w-\[26px\]{min-width:26px}.min-w-\[28px\]{min-width:28px}.max-w-6xl{max-width:72rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-col-reverse{flex-direction:column-reverse}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-100 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249 / var(--tw-divide-opacity, 1))}.divide-slate-200\/80 > :not([hidden]) ~ :not([hidden]){border-color:rgb(226 232 240 / 0.8)}.self-start{align-self:flex-start}.overflow-auto{overflow:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254 / var(--tw-border-opacity, 1))}.border-indigo-200\/70{border-color:rgb(199 210 254 / 0.7)}.border-indigo-200\/80{border-color:rgb(199 210 254 / 0.8)}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-slate-400{--tw-border-opacity:1;border-color:rgb(148 163 184 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-rose-200\/80{border-color:rgb(254 205 211 / 0.8)}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-indigo-50\/40{background-color:rgb(238 242 255 / 0.4)}.bg-indigo-50\/70{background-color:rgb(238 242 255 / 0.7)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-200\/80{background-color:rgb(226 232 240 / 0.8)}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-50\/70{background-color:rgb(248 250 252 / 0.7)}.bg-slate-50\/80{background-color:rgb(248 250 252 / 0.8)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-emerald-50\/80{background-color:rgb(236 253 245 / 0.8)}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.bg-rose-50\/70{background-color:rgb(255 241 242 / 0.7)}.bg-rose-50\/80{background-color:rgb(255 241 242 / 0.8)}.p-0{padding:0px}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-7{padding-top:1.75rem;padding-bottom:1.75rem}.py-8{padding-top:2rem;padding-bottom:2rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.pl-3{padding-left:0.75rem}.pl-3\.5{padding-left:0.875rem}.pl-7{padding-left:1.75rem}.pl-8{padding-left:2rem}.pr-3{padding-right:0.75rem}.pr-3\.5{padding-right:0.875rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.pt-4{padding-top:1rem}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-indigo-900\/80{color:rgb(49 46 129 / 0.8)}.text-indigo-950{--tw-text-opacity:1;color:rgb(30 27 75 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-900\/90{color:rgb(6 78 59 / 0.9)}.text-emerald-950{--tw-text-opacity:1;color:rgb(2 44 34 / var(--tw-text-opacity, 1))}.text-rose-900{--tw-text-opacity:1;color:rgb(136 19 55 / var(--tw-text-opacity, 1))}.text-rose-950{--tw-text-opacity:1;color:rgb(76 5 25 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.line-through{-webkit-text-decoration-line:line-through;text-decoration-line:line-through}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-indigo-600{accent-color:#4f46e5}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-slate-200\/70{--tw-ring-color:rgb(226 232 240 / 0.7)}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.selection\:bg-indigo-100 *::selection{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.selection\:text-indigo-900 *::selection{--tw-text-opacity:1;color:rgb(49 46 129 / var(--tw-text-opacity, 1))}.selection\:bg-indigo-100::selection{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.selection\:text-indigo-900::selection{--tw-text-opacity:1;color:rgb(49 46 129 / var(--tw-text-opacity, 1))}.placeholder\:text-slate-400::placeholder{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.first\:pt-1:first-child{padding-top:0.25rem}.last\:pb-1:last-child{padding-bottom:0.25rem}.hover\:border-indigo-200:hover{--tw-border-opacity:1;border-color:rgb(199 210 254 / var(--tw-border-opacity, 1))}.hover\:border-slate-400:hover{--tw-border-opacity:1;border-color:rgb(148 163 184 / var(--tw-border-opacity, 1))}.hover\:bg-indigo-100:hover{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-50:hover{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(190 18 60 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-900:hover{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200\/70:hover{background-color:rgb(226 232 240 / 0.7)}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.hover\:text-indigo-700:hover{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.hover\:text-slate-700:hover{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.hover\:text-slate-900:hover{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.active\:bg-indigo-200:active{--tw-bg-opacity:1;background-color:rgb(199 210 254 / var(--tw-bg-opacity, 1))}.active\:bg-indigo-800:active{--tw-bg-opacity:1;background-color:rgb(55 48 163 / var(--tw-bg-opacity, 1))}.active\:bg-slate-100:active{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.active\:bg-slate-200:active{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.active\:bg-slate-950:active{--tw-bg-opacity:1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\:border-slate-200:disabled{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.disabled\:bg-slate-100:disabled{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.disabled\:text-slate-400:disabled{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:col-span-5{grid-column:span 5 / span 5}.sm\:col-span-7{grid-column:span 7 / span 7}.sm\:inline{display:inline}.sm\:w-auto{width:auto}.sm\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:justify-end{justify-content:flex-end}.sm\:justify-between{justify-content:space-between}.sm\:gap-3{gap:0.75rem}.sm\:self-auto{align-self:auto}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}}@media (min-width: 1024px){.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:px-8{padding-left:2rem;padding-right:2rem}}
+  </style>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) {
+      window.tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+    }
+
+    body {
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Accessible visually-hidden utility */
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    /* Focus indicator */
+    :where(a:any-link, button, input, textarea, [tabindex]):focus-visible {
+      outline: 2px solid #4f46e5;
+      outline-offset: 2px;
+    }
+
+    /* Post-interaction form validation (:user-invalid + fallback class) */
+    input:is(:user-invalid, .user-invalid-fallback) {
+      border-color: #e11d48 !important;
+      background-color: #fff1f2 !important;
+    }
+
+    .error-msg {
+      display: none;
+    }
+
+    .field:has(input:is(:user-invalid, .user-invalid-fallback)) .error-msg {
+      display: flex;
+    }
+
+    /* Modal dialog scroll containment and backdrop styling */
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      background-color: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    /* Toast popover styling & fallback */
+    #toast-region {
+      position: fixed;
+      inset-block-end: 1rem;
+      inset-inline-end: 1rem;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+      max-width: min(24rem, calc(100vw - 2rem));
+      pointer-events: none;
+    }
+
+    .toast-item[popover] {
+      position: static;
+      inset: auto;
+      margin: 0;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      overflow: visible;
+      pointer-events: auto;
+    }
+
+    .toast-item[popover]:not(:popover-open):not(.toast-fallback-open) {
+      display: none;
+    }
+
+    .toast-item.toast-fallback-open {
+      display: block;
+    }
+
+    @keyframes toast-in {
+      from {
+        opacity: 0;
+        transform: translateY(0.5rem) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .toast-card {
+      animation: toast-in 0.18s ease-out;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .toast-card {
+        animation: none;
+      }
+    }
+
+    /* Print visibility utilities */
+    .print-only,
+    .print-only-inline {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        margin: 12mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11pt !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-only {
+        display: block !important;
+      }
+
+      .print-only-inline {
+        display: inline !important;
+      }
+
+      .print-reset-card {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: transparent !important;
+      }
+
+      .print-receipt-shell {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .print-layout-grid {
+        display: block !important;
+      }
+
+      .print-section-divider {
+        border-top: 1px dashed #64748b !important;
+        padding-top: 0.75rem !important;
+        margin-top: 0.75rem !important;
+      }
+
+      .print-list-row {
+        padding-block: 0.35rem !important;
+        border-bottom: 1px dotted #cbd5e1 !important;
+        break-inside: avoid;
+      }
+
+      .print-available-box {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1.5px solid #0f172a !important;
+        padding: 0.75rem !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+  <!-- Header -->
+  <header class="border-b border-slate-200 bg-white print-reset-card">
+    <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+      <div class="flex items-center gap-3">
+        <div class="no-print flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm" aria-hidden="true">
+          <i data-lucide="receipt" class="h-5 w-5"></i>
+          <span class="lucide-fallback-glyph text-lg font-bold leading-none">₱</span>
+        </div>
+        <div>
+          <h1 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+            QuickList POS &amp; Daily Cash Tally
+          </h1>
+          <p class="text-xs font-medium text-slate-500 sm:text-sm">
+            Fast itemized sales logger &amp; Philippine Peso (₱) daily cash counter
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 self-start rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm font-medium text-slate-700 sm:self-auto print-reset-card">
+        <i data-lucide="calendar" class="no-print h-4 w-4 text-indigo-600" aria-hidden="true"></i>
+        <span class="print-only-inline text-xs uppercase tracking-wider text-slate-500">Date:</span>
+        <time id="current-date" datetime=""></time>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8 print-receipt-shell">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 print-layout-grid">
+      <!-- Left Column: Item Entry & Logged Items -->
+      <div class="space-y-6 lg:col-span-7">
+        <!-- Item Entry Form Card -->
+        <section aria-labelledby="add-item-heading" class="no-print rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+          <div class="mb-4 flex items-center justify-between">
+            <h2 id="add-item-heading" class="text-base font-semibold text-slate-900 sm:text-lg">
+              Log Sold Item
+            </h2>
+            <span class="rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-700">
+              Currency: PHP (₱)
+            </span>
+          </div>
+
+          <form id="item-form" novalidate class="space-y-4">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-12">
+              <!-- Item Name -->
+              <div class="field sm:col-span-7">
+                <label for="item-name" class="mb-1.5 block text-sm font-medium text-slate-700">
+                  Item Name <span class="text-rose-600" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="item-name"
+                  name="itemName"
+                  type="text"
+                  required
+                  maxlength="80"
+                  autocomplete="off"
+                  enterkeyhint="next"
+                  placeholder="e.g., Tactical Boots, Paracord 550"
+                  data-error="item-name-error"
+                  class="min-h-[44px] w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base text-slate-900 placeholder:text-slate-400 transition-colors hover:border-slate-400"
+                >
+                <p id="item-name-error" class="error-msg mt-1.5 items-center gap-1.5 text-xs font-medium text-rose-600">
+                  <span role="img" aria-label="Error">!</span>
+                  <span>Please enter an item name.</span>
+                </p>
+              </div>
+
+              <!-- Price (PHP) -->
+              <div class="field sm:col-span-5">
+                <label for="item-price" class="mb-1.5 block text-sm font-medium text-slate-700">
+                  Price (₱) <span class="text-rose-600" aria-hidden="true">*</span>
+                </label>
+                <div class="relative">
+                  <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-sm font-semibold text-slate-500" aria-hidden="true">
+                    ₱
+                  </span>
+                  <input
+                    id="item-price"
+                    name="itemPrice"
+                    type="number"
+                    inputmode="decimal"
+                    step="0.01"
+                    min="0.01"
+                    required
+                    enterkeyhint="done"
+                    placeholder="0.00"
+                    data-error="item-price-error"
+                    class="tabular-nums min-h-[44px] w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-8 pr-3.5 text-base text-slate-900 placeholder:text-slate-400 transition-colors hover:border-slate-400"
+                  >
+                </div>
+                <p id="item-price-error" class="error-msg mt-1.5 items-center gap-1.5 text-xs font-medium text-rose-600">
+                  <span role="img" aria-label="Error">!</span>
+                  <span>Enter a valid price greater than ₱0.00.</span>
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-col-reverse gap-2.5 pt-1 sm:flex-row sm:items-center sm:justify-end">
+              <button
+                id="add-kuya-btn"
+                type="button"
+                class="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2.5 text-sm font-semibold text-indigo-700 shadow-sm transition-colors hover:bg-indigo-100 active:bg-indigo-200 sm:w-auto"
+              >
+                <i data-lucide="tag" class="h-4 w-4" aria-hidden="true"></i>
+                <span>Add to Kuya Group (-10%)</span>
+              </button>
+
+              <button
+                type="submit"
+                class="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700 active:bg-indigo-800 sm:w-auto"
+              >
+                <i data-lucide="plus" class="h-4 w-4" aria-hidden="true"></i>
+                <span>Add to Sold Items</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Kuya Discount Group Card (Displayed First, Before Sold Items) -->
+        <section id="kuya-section" aria-labelledby="kuya-group-heading" class="rounded-2xl border border-indigo-200 bg-white p-5 shadow-sm sm:p-6 print-reset-card print-section-divider">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 id="kuya-group-heading" class="text-base font-semibold text-slate-900 sm:text-lg">
+                Kuya Discount Group
+              </h2>
+              <span class="inline-flex items-center rounded-full bg-indigo-600 px-2.5 py-0.5 text-[11px] font-semibold text-white print-reset-card">
+                10% OFF
+              </span>
+              <span
+                id="kuya-count-badge"
+                class="inline-flex items-center rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700 tabular-nums"
+                aria-live="polite"
+              >
+                0 items
+              </span>
+            </div>
+
+            <button
+              id="clear-kuya-btn"
+              type="button"
+              disabled
+              class="no-print inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 transition-colors hover:bg-rose-100 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400"
+            >
+              <i data-lucide="trash-2" class="h-3.5 w-3.5" aria-hidden="true"></i>
+              <span>Clear Group</span>
+            </button>
+          </div>
+
+          <!-- Kuya Empty State -->
+          <div id="kuya-empty-state" class="rounded-xl border border-dashed border-indigo-200/80 bg-indigo-50/40 px-4 py-7 text-center">
+            <p class="text-sm font-semibold text-slate-700">No items in Kuya Discount Group yet</p>
+            <p class="mt-1 text-xs text-slate-500">
+              Use <span class="font-medium text-indigo-700">Add to Kuya Group (-10%)</span> above or move items from Sold Items below.
+            </p>
+          </div>
+
+          <!-- Numbered Kuya Group Item List -->
+          <ol id="kuya-list" class="hidden divide-y divide-slate-100" aria-label="Kuya discount group items"></ol>
+
+          <!-- Kuya Group Discount & Total Price Summary (Before Sold Items) -->
+          <div id="kuya-summary-box" class="mt-4 space-y-1.5 rounded-xl border border-indigo-200 bg-indigo-50/70 px-4 py-3 print-reset-card">
+            <div class="flex items-center justify-between text-xs text-slate-600">
+              <span>Kuya Group Subtotal</span>
+              <span id="kuya-gross-display" class="tabular-nums font-medium text-slate-800">₱0.00</span>
+            </div>
+            <div class="flex items-center justify-between text-xs font-semibold text-indigo-700">
+              <span>Kuya Discount (10%)</span>
+              <span id="kuya-discount-display" class="tabular-nums">-₱0.00</span>
+            </div>
+            <div class="flex items-center justify-between border-t border-indigo-200/80 pt-2">
+              <span class="text-sm font-semibold text-indigo-950">Kuya Group Total Price</span>
+              <span id="kuya-net-display" class="tabular-nums text-lg font-bold text-indigo-700">₱0.00</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Regular Sold Items List Card (After Kuya Discount Group) -->
+        <section id="sold-section" aria-labelledby="items-list-heading" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 print-reset-card print-section-divider">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <h2 id="items-list-heading" class="text-base font-semibold text-slate-900 sm:text-lg">
+                Sold Items
+              </h2>
+              <span
+                id="item-count-badge"
+                class="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700 tabular-nums"
+                aria-live="polite"
+              >
+                0 items
+              </span>
+            </div>
+
+            <button
+              id="clear-all-btn"
+              type="button"
+              disabled
+              class="no-print inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 transition-colors hover:bg-rose-100 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400"
+            >
+              <i data-lucide="trash-2" class="h-3.5 w-3.5" aria-hidden="true"></i>
+              <span>Clear All</span>
+            </button>
+          </div>
+
+          <!-- Empty State -->
+          <div id="empty-state" class="rounded-xl border border-dashed border-slate-200 bg-slate-50/70 px-4 py-8 text-center">
+            <div class="no-print mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-white text-slate-400 shadow-sm ring-1 ring-slate-200/70" aria-hidden="true">
+              <i data-lucide="shopping-bag" class="h-5 w-5"></i>
+              <span class="lucide-fallback-glyph text-base font-semibold">₱</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-700">No regular sold items logged yet</p>
+            <p class="mt-1 text-xs text-slate-500">
+              Use the form above to record regular sold items.
+            </p>
+          </div>
+
+          <!-- Numbered Item List -->
+          <ol id="items-list" class="hidden divide-y divide-slate-100" aria-label="Logged sold items"></ol>
+
+          <!-- Regular Sold Items Subtotal -->
+          <div class="mt-4 flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 print-reset-card">
+            <span class="text-xs font-medium text-slate-600">Sold Items Subtotal</span>
+            <span id="sold-subtotal-display" class="tabular-nums text-sm font-bold text-slate-900">₱0.00</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Daily Cash Tally & Live Text Preview -->
+      <div class="space-y-6 lg:col-span-5">
+        <!-- Daily Cash Tally Card -->
+        <section aria-labelledby="cash-tally-heading" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 print-reset-card print-section-divider">
+          <h2 id="cash-tally-heading" class="mb-4 text-base font-semibold text-slate-900 sm:text-lg">
+            Daily Cash Tally
+          </h2>
+
+          <div class="space-y-4">
+            <!-- Today's Sales & Kuya Group Breakdown -->
+            <div class="space-y-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 print-reset-card">
+              <div id="tally-kuya-row" class="hidden items-center justify-between text-xs text-indigo-700">
+                <span class="font-medium">Kuya Group Total (after -10%)</span>
+                <span id="tally-kuya-display" class="tabular-nums font-semibold">₱0.00</span>
+              </div>
+              <div id="tally-regular-row" class="hidden items-center justify-between text-xs text-slate-600">
+                <span>Sold Items Subtotal</span>
+                <span id="tally-regular-display" class="tabular-nums font-medium text-slate-800">₱0.00</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-medium text-slate-600">Today's Total Sales</span>
+                <span id="today-total-display" class="tabular-nums text-lg font-bold text-slate-900">₱0.00</span>
+              </div>
+            </div>
+
+            <!-- Previous Sales Input -->
+            <div class="field">
+              <div class="flex items-center justify-between">
+                <label for="previous-sales" class="mb-1.5 block text-sm font-medium text-slate-700">
+                  Previous Sales <span class="text-xs font-normal text-slate-500">(Carry-Over Cash)</span>
+                </label>
+                <span id="print-previous-sales" class="print-only tabular-nums text-sm font-semibold text-slate-900">₱0.00</span>
+              </div>
+              <div class="relative no-print">
+                <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-sm font-semibold text-slate-500" aria-hidden="true">
+                  ₱
+                </span>
+                <input
+                  id="previous-sales"
+                  name="previousSales"
+                  type="number"
+                  inputmode="decimal"
+                  min="0"
+                  step="0.01"
+                  placeholder="0.00"
+                  data-error="previous-sales-error"
+                  class="tabular-nums min-h-[44px] w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-8 pr-3.5 text-base text-slate-900 placeholder:text-slate-400 transition-colors hover:border-slate-400"
+                >
+              </div>
+              <p id="previous-sales-error" class="error-msg no-print mt-1.5 items-center gap-1.5 text-xs font-medium text-rose-600">
+                <span role="img" aria-label="Error">!</span>
+                <span>Enter 0 or a positive amount.</span>
+              </p>
+            </div>
+
+            <!-- Expenses (Named Log + Live Amount) -->
+            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 print-reset-card">
+              <div class="mb-2 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-sm font-medium text-slate-700">Expenses</span>
+                  <span id="expense-count-badge" class="no-print inline-flex items-center rounded-full bg-slate-200/80 px-2 py-0.5 text-[11px] font-semibold text-slate-700 tabular-nums">
+                    0
+                  </span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span id="expenses-total-display" class="tabular-nums text-sm font-bold text-slate-900">₱0.00</span>
+                  <button
+                    id="clear-expenses-btn"
+                    type="button"
+                    disabled
+                    class="no-print inline-flex min-h-[28px] items-center rounded-lg border border-rose-200 bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-rose-700 transition-colors hover:bg-rose-100 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400"
+                  >
+                    Clear
+                  </button>
+                </div>
+              </div>
+
+              <form id="expense-form" novalidate class="no-print space-y-2.5">
+                <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-12">
+                  <div class="field sm:col-span-7">
+                    <label for="expense-name" class="mb-1 block text-xs font-medium text-slate-600">
+                      Expense Name
+                    </label>
+                    <input
+                      id="expense-name"
+                      name="expenseName"
+                      type="text"
+                      maxlength="80"
+                      autocomplete="off"
+                      enterkeyhint="next"
+                      placeholder="e.g., Delivery Fee, Packing Tape"
+                      data-error="expense-name-error"
+                      class="min-h-[40px] w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 transition-colors hover:border-slate-400"
+                    >
+                    <p id="expense-name-error" class="error-msg mt-1 items-center gap-1 text-xs font-medium text-rose-600">
+                      <span role="img" aria-label="Error">!</span>
+                      <span>Please enter an expense name.</span>
+                    </p>
+                  </div>
+
+                  <div class="field sm:col-span-5">
+                    <label for="expenses-input" class="mb-1 block text-xs font-medium text-slate-600">
+                      Amount (₱)
+                    </label>
+                    <div class="relative">
+                      <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-xs font-semibold text-slate-500" aria-hidden="true">
+                        ₱
+                      </span>
+                      <input
+                        id="expenses-input"
+                        name="expenses"
+                        type="number"
+                        inputmode="decimal"
+                        min="0"
+                        step="0.01"
+                        enterkeyhint="done"
+                        placeholder="0.00"
+                        data-error="expenses-error"
+                        class="tabular-nums min-h-[40px] w-full rounded-xl border border-slate-300 bg-white py-2 pl-7 pr-3 text-sm text-slate-900 placeholder:text-slate-400 transition-colors hover:border-slate-400"
+                      >
+                    </div>
+                    <p id="expenses-error" class="error-msg mt-1 items-center gap-1 text-xs font-medium text-rose-600">
+                      <span role="img" aria-label="Error">!</span>
+                      <span>Enter a valid amount.</span>
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  id="add-expense-btn"
+                  type="submit"
+                  class="inline-flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm transition-colors hover:bg-slate-100 active:bg-slate-200"
+                >
+                  <i data-lucide="plus" class="h-3.5 w-3.5 text-indigo-600" aria-hidden="true"></i>
+                  <span>Add Expense</span>
+                </button>
+              </form>
+
+              <!-- Logged Named Expenses List -->
+              <ol id="expenses-list" class="mt-2.5 hidden divide-y divide-slate-200/80 border-t border-slate-200 pt-2" aria-label="Logged expenses"></ol>
+              <span id="print-expenses" class="hidden">₱0.00</span>
+            </div>
+
+            <!-- Available Cash Summary -->
+            <div id="available-cash-box" class="rounded-2xl border border-indigo-200 bg-indigo-50/70 p-4 print-available-box">
+              <div class="flex items-baseline justify-between gap-2">
+                <span class="text-sm font-semibold text-indigo-950">Available Cash</span>
+                <span id="available-cash-display" class="tabular-nums text-2xl font-bold tracking-tight text-indigo-700">
+                  ₱0.00
+                </span>
+              </div>
+              <p id="formula-breakdown" class="mt-2 border-t border-indigo-200/70 pt-2 text-xs leading-relaxed text-indigo-900/80 tabular-nums">
+                ₱0.00 (Today) + ₱0.00 (Previous) − ₱0.00 (Expenses) = ₱0.00
+              </p>
+            </div>
+
+            <!-- Customer Payment & Change (Sukli) Calculator -->
+            <div id="change-calculator-box" class="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 print-reset-card">
+              <div class="mb-2.5 flex items-center justify-between gap-2">
+                <label for="cash-received-input" class="text-sm font-semibold text-slate-800">
+                  Customer Cash / Bill Given
+                </label>
+                <div class="flex items-center gap-2">
+                  <span id="print-cash-received" class="print-only tabular-nums text-sm font-semibold text-slate-900">₱0.00</span>
+                  <button
+                    id="clear-cash-received-btn"
+                    type="button"
+                    disabled
+                    class="no-print inline-flex min-h-[28px] items-center rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-600 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:text-slate-400"
+                  >
+                    Clear
+                  </button>
+                </div>
+              </div>
+
+              <div class="field no-print">
+                <div class="relative">
+                  <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-sm font-semibold text-slate-500" aria-hidden="true">
+                    ₱
+                  </span>
+                  <input
+                    id="cash-received-input"
+                    name="cashReceived"
+                    type="number"
+                    inputmode="decimal"
+                    min="0"
+                    step="0.01"
+                    placeholder="0.00"
+                    data-error="cash-received-error"
+                    class="tabular-nums min-h-[44px] w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-8 pr-3.5 text-base text-slate-900 placeholder:text-slate-400 transition-colors hover:border-slate-400"
+                  >
+                </div>
+                <p id="cash-received-error" class="error-msg mt-1.5 items-center gap-1.5 text-xs font-medium text-rose-600">
+                  <span role="img" aria-label="Error">!</span>
+                  <span>Enter 0 or a positive amount.</span>
+                </p>
+              </div>
+
+              <!-- Quick Bill Buttons -->
+              <div class="no-print mt-2.5 flex flex-wrap gap-1.5" role="group" aria-label="Quick Philippine bill amounts">
+                <button type="button" data-bill="100" class="bill-preset-btn min-h-[32px] rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700">₱100</button>
+                <button type="button" data-bill="200" class="bill-preset-btn min-h-[32px] rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700">₱200</button>
+                <button type="button" data-bill="500" class="bill-preset-btn min-h-[32px] rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700">₱500</button>
+                <button type="button" data-bill="1000" class="bill-preset-btn min-h-[32px] rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700">₱1,000</button>
+                <button type="button" data-bill="2000" class="bill-preset-btn min-h-[32px] rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700">₱2,000</button>
+                <button type="button" data-bill="exact" class="bill-preset-btn min-h-[32px] rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700 transition-colors hover:bg-indigo-100">Exact</button>
+              </div>
+
+              <!-- Change Display -->
+              <div id="change-result-box" class="mt-3 rounded-xl border border-slate-200 bg-white px-3.5 py-3 print-reset-card">
+                <div class="flex items-baseline justify-between gap-2">
+                  <span id="change-label" class="text-sm font-semibold text-slate-700">Customer Change</span>
+                  <span id="change-display" class="tabular-nums text-xl font-bold text-slate-900">₱0.00</span>
+                </div>
+                <p id="change-breakdown" class="mt-1.5 text-xs text-slate-500 tabular-nums">
+                  Enter cash or tap a bill above to calculate change.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Live Text Format Preview & Export Actions -->
+        <section aria-labelledby="preview-heading" class="no-print rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+          <div class="mb-3 flex items-center justify-between gap-2">
+            <div>
+              <h2 id="preview-heading" class="text-base font-semibold text-slate-900 sm:text-lg">
+                Live Text Format Preview
+              </h2>
+              <p class="text-xs text-slate-500">Formatted for SMS, Viber, or Messenger</p>
+            </div>
+          </div>
+
+          <pre
+            role="region"
+            aria-labelledby="preview-heading"
+            tabindex="0"
+            class="max-h-72 overflow-auto rounded-xl border border-slate-200 bg-slate-900 p-4 font-mono text-xs leading-relaxed text-slate-100"
+          ><code id="text-preview"></code></pre>
+
+          <div class="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+            <button
+              id="copy-list-btn"
+              type="button"
+              class="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-sm transition-colors hover:bg-slate-50 active:bg-slate-100"
+            >
+              <i data-lucide="list" class="h-4 w-4 text-indigo-600" aria-hidden="true"></i>
+              <span>Copy List</span>
+            </button>
+
+            <button
+              id="copy-report-btn"
+              type="button"
+              class="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700 active:bg-indigo-800"
+            >
+              <i data-lucide="copy" class="h-4 w-4" aria-hidden="true"></i>
+              <span>Copy Report</span>
+            </button>
+
+            <button
+              id="print-btn"
+              type="button"
+              class="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-slate-800 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-slate-900 active:bg-slate-950"
+            >
+              <i data-lucide="printer" class="h-4 w-4" aria-hidden="true"></i>
+              <span>Print Receipt</span>
+            </button>
+          </div>
+
+          <!-- Export & Import Record Controls -->
+          <div class="mt-4 border-t border-slate-200 pt-4">
+            <div class="mb-2.5 flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">Record Backup</span>
+              <span class="text-[11px] text-slate-400">JSON file</span>
+            </div>
+            <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <button
+                id="export-record-btn"
+                type="button"
+                class="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2 text-xs font-semibold text-indigo-700 transition-colors hover:bg-indigo-100 active:bg-indigo-200"
+              >
+                <i data-lucide="download" class="h-4 w-4" aria-hidden="true"></i>
+                <span>Export Data</span>
+              </button>
+
+              <button
+                id="import-record-btn"
+                type="button"
+                class="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-sm transition-colors hover:bg-slate-50 active:bg-slate-100"
+              >
+                <i data-lucide="upload" class="h-4 w-4 text-indigo-600" aria-hidden="true"></i>
+                <span>Import Record</span>
+              </button>
+
+              <input
+                id="import-file-input"
+                type="file"
+                accept=".json,application/json"
+                tabindex="-1"
+                aria-hidden="true"
+                class="visually-hidden"
+              >
+              <input
+                id="import-folder-input"
+                type="file"
+                webkitdirectory
+                multiple
+                tabindex="-1"
+                aria-hidden="true"
+                class="visually-hidden"
+              >
+            </div>
+
+            <!-- Auto-Save & Data Folder Controls -->
+            <div id="folder-status-box" class="mt-3 rounded-xl border border-slate-200 bg-slate-50/80 p-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <i data-lucide="folder-open" class="h-3.5 w-3.5 text-indigo-600" aria-hidden="true"></i>
+                  <span class="text-xs font-semibold text-slate-800">Data Folder &amp; Auto-Save</span>
+                </div>
+                <span id="autosave-status-badge" class="inline-flex items-center rounded-full bg-emerald-50/80 border border-emerald-200 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
+                  Auto-Save On
+                </span>
+              </div>
+
+              <p id="folder-status-text" class="mt-1.5 text-xs leading-relaxed text-slate-600">
+                Encoded data stays saved automatically when you refresh. Set a folder to auto-sync <code class="font-mono text-slate-800">quicklist-pos-record.json</code>.
+              </p>
+
+              <div class="mt-2.5 flex flex-wrap items-center gap-2">
+                <button
+                  id="set-folder-btn"
+                  type="button"
+                  class="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 transition-colors hover:bg-indigo-100 active:bg-indigo-200"
+                >
+                  <i data-lucide="folder-open" class="h-3.5 w-3.5" aria-hidden="true"></i>
+                  <span>Set / Locate Folder</span>
+                </button>
+
+                <button
+                  id="reconnect-folder-btn"
+                  type="button"
+                  class="hidden min-h-[36px] items-center justify-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700"
+                >
+                  <i data-lucide="refresh-cw" class="h-3.5 w-3.5" aria-hidden="true"></i>
+                  <span>Reconnect Folder</span>
+                </button>
+
+                <button
+                  id="read-folder-btn"
+                  type="button"
+                  class="hidden min-h-[36px] items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100"
+                >
+                  <i data-lucide="refresh-cw" class="h-3.5 w-3.5 text-indigo-600" aria-hidden="true"></i>
+                  <span>Read Folder</span>
+                </button>
+
+                <button
+                  id="unlink-folder-btn"
+                  type="button"
+                  class="hidden min-h-[36px] items-center justify-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-700 transition-colors hover:bg-rose-100"
+                >
+                  <i data-lucide="x" class="h-3.5 w-3.5" aria-hidden="true"></i>
+                  <span>Unlink</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Print Footer -->
+    <footer class="print-only mt-6 border-t border-dashed border-slate-400 pt-3 text-center text-xs text-slate-600">
+      QuickList POS &amp; Daily Cash Tally — Thank you!
+    </footer>
+  </main>
+
+  <!-- Edit Item Modal Dialog -->
+  <dialog
+    id="edit-dialog"
+    aria-labelledby="edit-dialog-title"
+    closedby="any"
+    class="no-print m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-slate-200 bg-white p-0 text-slate-900 shadow-xl"
+  >
+    <div class="p-5 sm:p-6">
+      <div class="mb-4 flex items-center justify-between gap-3">
+        <h1 id="edit-dialog-title" class="text-lg font-semibold text-slate-900">
+          Edit Sold Item
+        </h1>
+        <button
+          id="edit-close-x"
+          type="button"
+          aria-label="Close edit dialog"
+          class="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700"
+        >
+          <i data-lucide="x" class="h-4 w-4" aria-hidden="true"></i>
+          <span class="lucide-fallback-glyph text-base leading-none">&times;</span>
+        </button>
+      </div>
+
+      <form id="edit-form" novalidate class="space-y-4">
+        <div class="field">
+          <label for="edit-item-name" class="mb-1.5 block text-sm font-medium text-slate-700">
+            Item Name <span class="text-rose-600" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="edit-item-name"
+            name="editItemName"
+            type="text"
+            required
+            maxlength="80"
+            autocomplete="off"
+            autofocus
+            data-error="edit-name-error"
+            class="min-h-[44px] w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base text-slate-900 transition-colors hover:border-slate-400"
+          >
+          <p id="edit-name-error" class="error-msg mt-1.5 items-center gap-1.5 text-xs font-medium text-rose-600">
+            <span role="img" aria-label="Error">!</span>
+            <span>Please enter an item name.</span>
+          </p>
+        </div>
+
+        <div class="field">
+          <label for="edit-item-price" class="mb-1.5 block text-sm font-medium text-slate-700">
+            Price (₱) <span class="text-rose-600" aria-hidden="true">*</span>
+          </label>
+          <div class="relative">
+            <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-sm font-semibold text-slate-500" aria-hidden="true">
+              ₱
+            </span>
+            <input
+              id="edit-item-price"
+              name="editItemPrice"
+              type="number"
+              inputmode="decimal"
+              step="0.01"
+              min="0.01"
+              required
+              data-error="edit-price-error"
+              class="tabular-nums min-h-[44px] w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-8 pr-3.5 text-base text-slate-900 transition-colors hover:border-slate-400"
+            >
+          </div>
+          <p id="edit-price-error" class="error-msg mt-1.5 items-center gap-1.5 text-xs font-medium text-rose-600">
+            <span role="img" aria-label="Error">!</span>
+            <span>Enter a valid price greater than ₱0.00.</span>
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2.5 pt-1">
+          <input
+            id="edit-item-kuya"
+            name="editItemKuya"
+            type="checkbox"
+            class="h-4 w-4 rounded border-slate-300 accent-indigo-600"
+          >
+          <label for="edit-item-kuya" class="cursor-pointer select-none text-sm font-medium text-slate-700">
+            Group for <span class="font-semibold text-indigo-700">Kuya Discount (10% off)</span>
+          </label>
+        </div>
+
+        <div class="flex flex-col-reverse gap-2.5 pt-2 sm:flex-row sm:justify-end">
+          <button
+            id="edit-cancel-btn"
+            type="button"
+            class="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700"
+          >
+            Save Changes
+          </button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Clear All Confirmation Modal Dialog -->
+  <dialog
+    id="clear-dialog"
+    aria-labelledby="clear-dialog-title"
+    closedby="any"
+    class="no-print m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-slate-200 bg-white p-0 text-slate-900 shadow-xl"
+  >
+    <div class="p-5 sm:p-6">
+      <div class="flex items-start gap-3.5">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-600" aria-hidden="true">
+          <i data-lucide="alert-triangle" class="h-5 w-5"></i>
+          <span class="lucide-fallback-glyph text-base font-bold">!</span>
+        </div>
+        <div class="flex-1">
+          <h1 id="clear-dialog-title" class="text-base font-semibold text-slate-900 sm:text-lg">
+            Clear all sold items?
+          </h1>
+          <p id="clear-dialog-desc" class="mt-1.5 text-sm text-slate-600">
+            This will remove all logged items from today's list. Your Previous Sales and Expenses fields will stay intact.
+          </p>
+        </div>
+      </div>
+
+      <form method="dialog" class="mt-5 flex flex-col-reverse gap-2.5 sm:flex-row sm:justify-end">
+        <button
+          value="cancel"
+          autofocus
+          class="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50"
+        >
+          Cancel
+        </button>
+        <button
+          id="clear-dialog-confirm-btn"
+          value="confirm"
+          class="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-rose-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-rose-700"
+        >
+          Clear All Items
+        </button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Toast Notifications Container -->
+  <div id="toast-region" role="region" aria-label="Notifications" class="no-print"></div>
+
+  <!-- Centralized Polite Live Region Announcer -->
+  <div id="sr-announcer" aria-live="polite" class="visually-hidden"></div>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // --- Safe Lucide Initializer (Online CDN + Offline Inline SVG Fallback) ---
+      const OFFLINE_ICONS = {
+        receipt: [['path', { d: 'M12 17V7' }], ['path', { d: 'M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8' }], ['path', { d: 'M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z' }]],
+        calendar: [['path', { d: 'M8 2v3' }], ['path', { d: 'M16 2v3' }], ['rect', { x: '3', y: '3', width: '18', height: '18', rx: '2' }], ['path', { d: 'M3 9h18' }]],
+        plus: [['path', { d: 'M5 12h14' }], ['path', { d: 'M12 5v14' }]],
+        tag: [['path', { d: 'M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z' }], ['circle', { cx: '7.5', cy: '7.5', r: '.5', fill: 'currentColor' }]],
+        'trash-2': [['path', { d: 'M10 11v6' }], ['path', { d: 'M14 11v6' }], ['path', { d: 'M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6' }], ['path', { d: 'M3 6h18' }], ['path', { d: 'M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2' }]],
+        'shopping-bag': [['path', { d: 'M16 10a4 4 0 0 1-8 0' }], ['path', { d: 'M3.103 6.034h17.794' }], ['path', { d: 'M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z' }]],
+        pencil: [['path', { d: 'M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z' }], ['path', { d: 'm15 5 4 4' }]],
+        list: [['path', { d: 'M3 5h.01' }], ['path', { d: 'M3 12h.01' }], ['path', { d: 'M3 19h.01' }], ['path', { d: 'M8 5h13' }], ['path', { d: 'M8 12h13' }], ['path', { d: 'M8 19h13' }]],
+        copy: [['rect', { width: '14', height: '14', x: '8', y: '8', rx: '2', ry: '2' }], ['path', { d: 'M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2' }]],
+        printer: [['path', { d: 'M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2' }], ['path', { d: 'M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6' }], ['rect', { x: '6', y: '14', width: '12', height: '8', rx: '1' }]],
+        download: [['path', { d: 'M12 15V3' }], ['path', { d: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4' }], ['path', { d: 'm7 10 5 5 5-5' }]],
+        upload: [['path', { d: 'M12 3v12' }], ['path', { d: 'm17 8-5-5-5 5' }], ['path', { d: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4' }]],
+        x: [['path', { d: 'M18 6 6 18' }], ['path', { d: 'm6 6 12 12' }]],
+        'alert-triangle': [['path', { d: 'm21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3' }], ['path', { d: 'M12 9v4' }], ['path', { d: 'M12 17h.01' }]],
+        'check-circle-2': [['circle', { cx: '12', cy: '12', r: '10' }], ['path', { d: 'm16 9-5.5 5.5L8 12' }]],
+        'alert-circle': [['circle', { cx: '12', cy: '12', r: '10' }], ['line', { x1: '12', x2: '12', y1: '8', y2: '12' }], ['line', { x1: '12', x2: '12.01', y1: '16', y2: '16' }]],
+        info: [['circle', { cx: '12', cy: '12', r: '10' }], ['path', { d: 'M12 16v-4' }], ['path', { d: 'M12 8h.01' }]],
+        'folder-open': [['path', { d: 'm6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2' }]],
+        'refresh-cw': [['path', { d: 'M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8' }], ['path', { d: 'M21 3v5h-5' }], ['path', { d: 'M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16' }], ['path', { d: 'M8 16H3v5' }]],
+        'shield-check': [['path', { d: 'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z' }], ['path', { d: 'm9 12 2 2 4-4' }]],
+        lock: [['rect', { width: '18', height: '11', x: '3', y: '11', rx: '2', ry: '2' }], ['path', { d: 'M7 11V7a5 5 0 0 1 10 0v4' }]],
+        'log-out': [['path', { d: 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4' }], ['polyline', { points: '16 17 21 12 16 7' }], ['line', { x1: '21', x2: '9', y1: '12', y2: '12' }]],
+        eye: [['path', { d: 'M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0' }], ['circle', { cx: '12', cy: '12', r: '3' }]],
+        'eye-off': [['path', { d: 'M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49' }], ['path', { d: 'M14.084 14.158a3 3 0 0 1-4.242-4.242' }], ['path', { d: 'M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143' }], ['path', { d: 'm2 2 20 20' }]],
+        'user-check': [['path', { d: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2' }], ['circle', { cx: '9', cy: '7', r: '4' }], ['polyline', { points: '16 11 18 13 22 9' }]]
+      };
+
+      function renderOfflineIcons() {
+        const svgNS = 'http://www.w3.org/2000/svg';
+        document.querySelectorAll('i[data-lucide]').forEach((el) => {
+          const name = el.getAttribute('data-lucide');
+          const shapes = OFFLINE_ICONS[name];
+          if (!shapes) return;
+          const svg = document.createElementNS(svgNS, 'svg');
+          svg.setAttribute('viewBox', '0 0 24 24');
+          svg.setAttribute('fill', 'none');
+          svg.setAttribute('stroke', 'currentColor');
+          svg.setAttribute('stroke-width', '2');
+          svg.setAttribute('stroke-linecap', 'round');
+          svg.setAttribute('stroke-linejoin', 'round');
+          svg.setAttribute('aria-hidden', 'true');
+          if (el.getAttribute('class')) svg.setAttribute('class', el.getAttribute('class'));
+          for (const [tag, attrs] of shapes) {
+            const node = document.createElementNS(svgNS, tag);
+            for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+            svg.appendChild(node);
+          }
+          el.replaceWith(svg);
+        });
+      }
+
+      function hideIconFallbackGlyphs() {
+        document.querySelectorAll('.lucide-fallback-glyph').forEach((glyph) => {
+          if (glyph.previousElementSibling && glyph.previousElementSibling.tagName.toLowerCase() === 'svg') {
+            glyph.style.display = 'none';
+          }
+        });
+      }
+
+      function safeCreateIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          try {
+            window.lucide.createIcons();
+            hideIconFallbackGlyphs();
+            return;
+          } catch {
+            // Fall through to offline inline SVG renderer
+          }
+        }
+        renderOfflineIcons();
+        hideIconFallbackGlyphs();
+      }
+
+      // --- State (Starts Completely Empty, Auto-Saves Locally + Optional Linked Data Folder) ---
+      const STORAGE_KEY = 'quicklist_pos_android_v1';
+      const FOLDER_LABEL_KEY = 'quicklist_pos_folder_label_v1';
+      const FOLDER_RECORD_FILENAME = 'quicklist-pos-record.json';
+      const IDB_NAME = 'quicklist_pos_db_v1';
+      const IDB_STORE = 'kv';
+
+      let items = [];
+      let expenses = [];
+      let nextId = 1;
+      let nextExpenseId = 1;
+      let editingId = null;
+      let clearTarget = 'sold'; // 'sold' | 'kuya' | 'expenses' | 'import'
+      let pendingImportData = null;
+
+      let isHydrating = true;
+      let lastLoadedExportedAt = '';
+      let linkedDirHandle = null;
+      let linkedFolderState = 'none'; // 'none' | 'connected' | 'needs-reconnect'
+      let fallbackFolderLabel = '';
+      let folderWriteTimer = null;
+
+      function openPersistenceDb() {
+        return new Promise((resolve, reject) => {
+          if (typeof indexedDB === 'undefined') {
+            reject(new Error('IndexedDB unavailable'));
+            return;
+          }
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) {
+              db.createObjectStore(IDB_STORE);
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error || new Error('IndexedDB open failed'));
+        });
+      }
+
+      async function idbGet(key) {
+        try {
+          const db = await openPersistenceDb();
+          return await new Promise((resolve, reject) => {
+            const tx = db.transaction(IDB_STORE, 'readonly');
+            const req = tx.objectStore(IDB_STORE).get(key);
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+          });
+        } catch {
+          return undefined;
+        }
+      }
+
+      async function idbSet(key, value) {
+        try {
+          const db = await openPersistenceDb();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).put(value, key);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      async function idbDelete(key) {
+        try {
+          const db = await openPersistenceDb();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).delete(key);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch {
+          // ignore
+        }
+      }
+
+      function applyStateQuietly(normalized, exportedAt = '') {
+        nextId = 1;
+        nextExpenseId = 1;
+        items = normalized.items.map((item) => ({
+          id: nextId++,
+          name: item.name,
+          priceCentavos: item.priceCentavos,
+          kuyaDiscount: item.kuyaDiscount
+        }));
+        expenses = normalized.expenses.map((exp) => ({
+          id: nextExpenseId++,
+          name: exp.name,
+          amountCentavos: exp.amountCentavos
+        }));
+        previousSalesInput.value = normalized.previousSales;
+        cashReceivedInput.value = normalized.cashReceived;
+        expenseNameInput.value = normalized.pendingExpenseName;
+        expensesInput.value = normalized.pendingExpenseAmount;
+        if (exportedAt) lastLoadedExportedAt = exportedAt;
+      }
+
+      function saveLocalState() {
+        if (isHydrating) return;
+        const payload = buildExportPayload();
+        lastLoadedExportedAt = payload.exportedAt;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch {
+          // Ignore storage quota or private mode restrictions
+        }
+        idbSet('latest_record', payload);
+        scheduleFolderSync(payload);
+      }
+
+      function loadLocalState() {
+        try {
+          fallbackFolderLabel = localStorage.getItem(FOLDER_LABEL_KEY) || '';
+        } catch {
+          fallbackFolderLabel = '';
+        }
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return false;
+          const parsed = JSON.parse(raw);
+          const normalized = validateAndNormalizeImport(parsed);
+          applyStateQuietly(normalized, typeof parsed.exportedAt === 'string' ? parsed.exportedAt : '');
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      // --- DOM References ---
+      const currentDateEl = document.getElementById('current-date');
+      const itemForm = document.getElementById('item-form');
+      const itemNameInput = document.getElementById('item-name');
+      const itemPriceInput = document.getElementById('item-price');
+      const addKuyaBtn = document.getElementById('add-kuya-btn');
+
+      const kuyaListEl = document.getElementById('kuya-list');
+      const kuyaEmptyStateEl = document.getElementById('kuya-empty-state');
+      const kuyaCountBadgeEl = document.getElementById('kuya-count-badge');
+      const clearKuyaBtn = document.getElementById('clear-kuya-btn');
+      const kuyaGrossDisplayEl = document.getElementById('kuya-gross-display');
+      const kuyaDiscountDisplayEl = document.getElementById('kuya-discount-display');
+      const kuyaNetDisplayEl = document.getElementById('kuya-net-display');
+
+      const itemsListEl = document.getElementById('items-list');
+      const emptyStateEl = document.getElementById('empty-state');
+      const itemCountBadgeEl = document.getElementById('item-count-badge');
+      const clearAllBtn = document.getElementById('clear-all-btn');
+      const soldSubtotalDisplayEl = document.getElementById('sold-subtotal-display');
+
+      const tallyKuyaRowEl = document.getElementById('tally-kuya-row');
+      const tallyKuyaDisplayEl = document.getElementById('tally-kuya-display');
+      const tallyRegularRowEl = document.getElementById('tally-regular-row');
+      const tallyRegularDisplayEl = document.getElementById('tally-regular-display');
+      const todayTotalDisplayEl = document.getElementById('today-total-display');
+      const previousSalesInput = document.getElementById('previous-sales');
+      const expenseForm = document.getElementById('expense-form');
+      const expenseNameInput = document.getElementById('expense-name');
+      const expensesInput = document.getElementById('expenses-input');
+      const expensesListEl = document.getElementById('expenses-list');
+      const expenseCountBadgeEl = document.getElementById('expense-count-badge');
+      const expensesTotalDisplayEl = document.getElementById('expenses-total-display');
+      const clearExpensesBtn = document.getElementById('clear-expenses-btn');
+      const printPreviousSalesEl = document.getElementById('print-previous-sales');
+      const printExpensesEl = document.getElementById('print-expenses');
+      const availableCashBoxEl = document.getElementById('available-cash-box');
+      const availableCashDisplayEl = document.getElementById('available-cash-display');
+      const formulaBreakdownEl = document.getElementById('formula-breakdown');
+
+      const changeCalculatorBoxEl = document.getElementById('change-calculator-box');
+      const cashReceivedInput = document.getElementById('cash-received-input');
+      const clearCashReceivedBtn = document.getElementById('clear-cash-received-btn');
+      const printCashReceivedEl = document.getElementById('print-cash-received');
+      const changeResultBoxEl = document.getElementById('change-result-box');
+      const changeLabelEl = document.getElementById('change-label');
+      const changeDisplayEl = document.getElementById('change-display');
+      const changeBreakdownEl = document.getElementById('change-breakdown');
+
+      const textPreviewEl = document.getElementById('text-preview');
+      const copyListBtn = document.getElementById('copy-list-btn');
+      const copyReportBtn = document.getElementById('copy-report-btn');
+      const printBtn = document.getElementById('print-btn');
+      const exportRecordBtn = document.getElementById('export-record-btn');
+      const importRecordBtn = document.getElementById('import-record-btn');
+      const importFileInput = document.getElementById('import-file-input');
+      const importFolderInput = document.getElementById('import-folder-input');
+
+      const autosaveStatusBadgeEl = document.getElementById('autosave-status-badge');
+      const folderStatusTextEl = document.getElementById('folder-status-text');
+      const setFolderBtn = document.getElementById('set-folder-btn');
+      const reconnectFolderBtn = document.getElementById('reconnect-folder-btn');
+      const readFolderBtn = document.getElementById('read-folder-btn');
+      const unlinkFolderBtn = document.getElementById('unlink-folder-btn');
+
+      const editDialog = document.getElementById('edit-dialog');
+      const editForm = document.getElementById('edit-form');
+      const editNameInput = document.getElementById('edit-item-name');
+      const editPriceInput = document.getElementById('edit-item-price');
+      const editKuyaInput = document.getElementById('edit-item-kuya');
+      const editCancelBtn = document.getElementById('edit-cancel-btn');
+      const editCloseXBtn = document.getElementById('edit-close-x');
+
+      const clearDialog = document.getElementById('clear-dialog');
+      const clearDialogTitle = document.getElementById('clear-dialog-title');
+      const clearDialogDesc = document.getElementById('clear-dialog-desc');
+      const clearDialogConfirmBtn = document.getElementById('clear-dialog-confirm-btn');
+
+      const toastRegion = document.getElementById('toast-region');
+      const srAnnouncer = document.getElementById('sr-announcer');
+
+      // --- Formatting Helpers ---
+      const numberFormatter = new Intl.NumberFormat('en-PH', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+
+      function formatPHP(centavos) {
+        const sign = centavos < 0 ? '-' : '';
+        const pesos = Math.abs(centavos) / 100;
+        return `${sign}₱${numberFormatter.format(pesos)}`;
+      }
+
+      function parseToCentavos(rawValue) {
+        const trimmed = String(rawValue ?? '').trim();
+        if (trimmed === '') return 0;
+        const parsed = Number(trimmed);
+        if (!Number.isFinite(parsed) || parsed < 0) return 0;
+        return Math.round(parsed * 100);
+      }
+
+      function getFormattedCurrentDate() {
+        const now = new Date();
+        const isoDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        const displayDate = new Intl.DateTimeFormat('en-PH', {
+          weekday: 'long',
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric'
+        }).format(now);
+        return { isoDate, displayDate };
+      }
+
+      function setCurrentDate() {
+        const { isoDate, displayDate } = getFormattedCurrentDate();
+        currentDateEl.textContent = displayDate;
+        currentDateEl.setAttribute('datetime', isoDate);
+        return displayDate;
+      }
+
+      // --- Screen Reader Announcer (Polite Live Region + VoiceOver repeat safeguard) ---
+      let lastAnnouncement = '';
+      let announceTimer = null;
+
+      function announcePolite(message) {
+        if (!message) return;
+        let text = message;
+        if (text === lastAnnouncement) {
+          text += '\u00A0';
+        }
+        lastAnnouncement = text;
+        clearTimeout(announceTimer);
+        srAnnouncer.textContent = '';
+        announceTimer = setTimeout(() => {
+          srAnnouncer.textContent = text;
+        }, 60);
+      }
+
+      // --- Validation & Post-Interaction ARIA Sync ---
+      const interactedFields = new WeakSet();
+      const supportsUserInvalid = (() => {
+        try {
+          return CSS.supports('selector(:user-invalid)');
+        } catch {
+          return false;
+        }
+      })();
+
+      function linkFieldError(input, showError) {
+        const errorId = input.dataset.error;
+        if (!errorId) return;
+        const existing = (input.getAttribute('aria-describedby') || '')
+          .split(/\s+/)
+          .filter((id) => id && id !== errorId);
+        if (showError) existing.push(errorId);
+        if (existing.length > 0) {
+          input.setAttribute('aria-describedby', existing.join(' '));
+        } else {
+          input.removeAttribute('aria-describedby');
+        }
+      }
+
+      function applyCustomValidation(input, requireForExpenseSubmit = false) {
+        if (input === itemNameInput || input === editNameInput) {
+          const trimmed = input.value.trim();
+          if (trimmed.length === 0) {
+            input.setCustomValidity('Please enter an item name.');
+          } else {
+            input.setCustomValidity('');
+          }
+          return;
+        }
+
+        if (input === itemPriceInput || input === editPriceInput) {
+          const raw = input.value.trim();
+          const num = Number(raw);
+          if (raw === '' || !Number.isFinite(num) || num <= 0) {
+            input.setCustomValidity('Enter a valid price greater than ₱0.00.');
+          } else {
+            input.setCustomValidity('');
+          }
+          return;
+        }
+
+        if (input === expenseNameInput) {
+          if (requireForExpenseSubmit && input.value.trim().length === 0) {
+            input.setCustomValidity('Please enter an expense name.');
+          } else {
+            input.setCustomValidity('');
+          }
+          return;
+        }
+
+        if (input === expensesInput) {
+          const raw = input.value.trim();
+          if (raw === '') {
+            input.setCustomValidity(requireForExpenseSubmit ? 'Enter an amount greater than ₱0.00.' : '');
+            return;
+          }
+          const num = Number(raw);
+          if (!Number.isFinite(num) || (requireForExpenseSubmit ? num <= 0 : num < 0)) {
+            input.setCustomValidity(requireForExpenseSubmit ? 'Enter an amount greater than ₱0.00.' : 'Enter 0 or a positive amount.');
+          } else {
+            input.setCustomValidity('');
+          }
+          return;
+        }
+
+        if (input === previousSalesInput || input === cashReceivedInput) {
+          const raw = input.value.trim();
+          if (raw === '') {
+            input.setCustomValidity('');
+            return;
+          }
+          const num = Number(raw);
+          if (!Number.isFinite(num) || num < 0) {
+            input.setCustomValidity('Enter 0 or a positive amount.');
+          } else {
+            input.setCustomValidity('');
+          }
+        }
+      }
+
+      function syncFieldState(input, forceShow = false, requireForExpenseSubmit = false) {
+        if (!input || !input.matches('input')) return;
+        applyCustomValidation(input, requireForExpenseSubmit);
+        const isInvalid = !input.validity.valid;
+        const shouldReveal = forceShow || (supportsUserInvalid ? input.matches(':user-invalid') : interactedFields.has(input));
+
+        if (isInvalid && shouldReveal) {
+          input.classList.add('user-invalid-fallback');
+          input.setAttribute('aria-invalid', 'true');
+          linkFieldError(input, true);
+        } else {
+          input.classList.remove('user-invalid-fallback');
+          input.setAttribute('aria-invalid', 'false');
+          linkFieldError(input, false);
+        }
+      }
+
+      function resetFieldValidation(input) {
+        interactedFields.delete(input);
+        input.setCustomValidity('');
+        input.classList.remove('user-invalid-fallback');
+        input.setAttribute('aria-invalid', 'false');
+        linkFieldError(input, false);
+      }
+
+      document.querySelectorAll('input').forEach((input) => {
+        input.setAttribute('aria-invalid', 'false');
+
+        input.addEventListener('blur', () => {
+          if (input.value !== '' || interactedFields.has(input)) {
+            interactedFields.add(input);
+            syncFieldState(input);
+          }
+        });
+
+        input.addEventListener('input', () => {
+          input.setCustomValidity('');
+          if (input.getAttribute('aria-invalid') === 'true') {
+            syncFieldState(input);
+          }
+        });
+      });
+
+      // --- Toast Notification System (popover="manual" + safe fallback) ---
+      function showToast(message, variant = 'success') {
+        // Avoid surfacing background toasts while a modal dialog is open
+        if (editDialog.open || clearDialog.open) return;
+
+        const toastWrapper = document.createElement('div');
+        toastWrapper.setAttribute('popover', 'manual');
+        toastWrapper.className = 'toast-item';
+
+        const palette = variant === 'error'
+          ? 'border-rose-200 bg-rose-50 text-rose-900'
+          : variant === 'info'
+            ? 'border-slate-200 bg-white text-slate-800'
+            : 'border-indigo-200 bg-slate-900 text-white';
+
+        const iconName = variant === 'error'
+          ? 'alert-circle'
+          : variant === 'info'
+            ? 'info'
+            : 'check-circle-2';
+
+        const iconColor = variant === 'error'
+          ? 'text-rose-600'
+          : variant === 'info'
+            ? 'text-indigo-600'
+            : 'text-emerald-400';
+
+        const closeBtnStyle = variant === 'success'
+          ? 'text-slate-300 hover:bg-slate-800 hover:text-white'
+          : 'text-slate-500 hover:bg-slate-200/70 hover:text-slate-900';
+
+        const card = document.createElement('div');
+        card.className = `toast-card flex items-center gap-3 rounded-xl border px-3.5 py-2.5 shadow-lg ${palette}`;
+
+        const iconHolder = document.createElement('span');
+        iconHolder.className = `shrink-0 ${iconColor}`;
+        iconHolder.setAttribute('aria-hidden', 'true');
+        const iconEl = document.createElement('i');
+        iconEl.setAttribute('data-lucide', iconName);
+        iconEl.className = 'h-4 w-4';
+        iconHolder.appendChild(iconEl);
+
+        const textEl = document.createElement('p');
+        textEl.className = 'flex-1 text-xs font-medium sm:text-sm';
+        textEl.textContent = message;
+
+        const closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.setAttribute('aria-label', 'Dismiss notification');
+        closeBtn.className = `inline-flex min-h-[28px] min-w-[28px] shrink-0 items-center justify-center rounded-lg text-xs font-semibold transition-colors ${closeBtnStyle}`;
+        closeBtn.textContent = '×';
+
+        card.append(iconHolder, textEl, closeBtn);
+        toastWrapper.appendChild(card);
+        toastRegion.appendChild(toastWrapper);
+        safeCreateIcons();
+
+        const supportsPopover = typeof toastWrapper.showPopover === 'function';
+        if (supportsPopover) {
+          try {
+            toastWrapper.showPopover();
+          } catch {
+            toastWrapper.classList.add('toast-fallback-open');
+          }
+        } else {
+          toastWrapper.classList.add('toast-fallback-open');
+        }
+
+        let dismissTimer = null;
+        const removeToast = () => {
+          clearTimeout(dismissTimer);
+          if (supportsPopover) {
+            try {
+              toastWrapper.hidePopover();
+            } catch {
+              // ignore if already hidden
+            }
+          }
+          toastWrapper.remove();
+        };
+
+        const startTimer = () => {
+          clearTimeout(dismissTimer);
+          dismissTimer = setTimeout(removeToast, 3200);
+        };
+
+        closeBtn.addEventListener('click', removeToast);
+        toastWrapper.addEventListener('focusin', () => clearTimeout(dismissTimer));
+        toastWrapper.addEventListener('focusout', startTimer);
+        toastWrapper.addEventListener('mouseenter', () => clearTimeout(dismissTimer));
+        toastWrapper.addEventListener('mouseleave', startTimer);
+
+        startTimer();
+
+        if (typeof document.ariaNotify === 'function') {
+          try {
+            document.ariaNotify(message);
+          } catch {
+            announcePolite(message);
+          }
+        } else {
+          announcePolite(message);
+        }
+      }
+
+      // --- Clipboard Helper (Async Clipboard API + execCommand Fallback) ---
+      function legacyCopy(text) {
+        const previousFocus = document.activeElement;
+        const field = Object.assign(document.createElement('textarea'), { value: text });
+        field.setAttribute('readonly', '');
+        field.style.cssText = 'position:fixed;inset-block-start:0;inset-inline-start:0;opacity:0;pointer-events:none;';
+        document.body.append(field);
+        field.select();
+        field.setSelectionRange(0, field.value.length);
+        try {
+          return document.execCommand('copy');
+        } finally {
+          field.remove();
+          if (previousFocus && typeof previousFocus.focus === 'function') {
+            previousFocus.focus({ preventScroll: true });
+          }
+        }
+      }
+
+      async function copyText(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch {
+            return legacyCopy(text);
+          }
+        }
+        return legacyCopy(text);
+      }
+
+      // --- Core Calculations & Preview Generators ---
+      function getItemPricing(item) {
+        const grossCentavos = item.priceCentavos;
+        const discountCentavos = item.kuyaDiscount ? Math.round(grossCentavos * 0.10) : 0;
+        const netCentavos = grossCentavos - discountCentavos;
+        return { grossCentavos, discountCentavos, netCentavos };
+      }
+
+      function getPartitionedItems() {
+        const kuyaItems = items.filter((item) => item.kuyaDiscount);
+        const regularItems = items.filter((item) => !item.kuyaDiscount);
+        return { kuyaItems, regularItems };
+      }
+
+      function computeTotals() {
+        let kuyaGrossCentavos = 0;
+        let kuyaDiscountCentavos = 0;
+        let kuyaNetCentavos = 0;
+        let regularCentavos = 0;
+
+        for (const item of items) {
+          const pricing = getItemPricing(item);
+          if (item.kuyaDiscount) {
+            kuyaGrossCentavos += pricing.grossCentavos;
+            kuyaDiscountCentavos += pricing.discountCentavos;
+            kuyaNetCentavos += pricing.netCentavos;
+          } else {
+            regularCentavos += pricing.grossCentavos;
+          }
+        }
+
+        const todayCentavos = kuyaNetCentavos + regularCentavos;
+        const previousCentavos = parseToCentavos(previousSalesInput.value);
+        const loggedExpensesCentavos = expenses.reduce((sum, exp) => sum + exp.amountCentavos, 0);
+        const pendingExpenseCentavos = parseToCentavos(expensesInput.value);
+        const expensesCentavos = loggedExpensesCentavos + pendingExpenseCentavos;
+        const availableCentavos = todayCentavos + previousCentavos - expensesCentavos;
+
+        const hasCashReceived = cashReceivedInput.value.trim() !== '';
+        const cashReceivedCentavos = parseToCentavos(cashReceivedInput.value);
+        const changeCentavos = hasCashReceived ? cashReceivedCentavos - todayCentavos : 0;
+
+        return {
+          kuyaGrossCentavos,
+          kuyaDiscountCentavos,
+          kuyaNetCentavos,
+          regularCentavos,
+          todayCentavos,
+          previousCentavos,
+          loggedExpensesCentavos,
+          pendingExpenseCentavos,
+          expensesCentavos,
+          availableCentavos,
+          hasCashReceived,
+          cashReceivedCentavos,
+          changeCentavos
+        };
+      }
+
+      function buildItemizedListText() {
+        const { kuyaItems, regularItems } = getPartitionedItems();
+        const totals = computeTotals();
+        const sections = [];
+
+        if (kuyaItems.length > 0) {
+          const kuyaLines = kuyaItems.map((item, idx) => {
+            const { grossCentavos, netCentavos } = getItemPricing(item);
+            return `${idx + 1}. ${item.name} - ${formatPHP(netCentavos)} (Orig: ${formatPHP(grossCentavos)})`;
+          });
+          sections.push([
+            `KUYA DISCOUNT GROUP (10% OFF) (${kuyaItems.length}):`,
+            ...kuyaLines,
+            `Subtotal: ${formatPHP(totals.kuyaGrossCentavos)}`,
+            `Kuya Discount (10%): -${formatPHP(totals.kuyaDiscountCentavos)}`,
+            `Kuya Group Total: ${formatPHP(totals.kuyaNetCentavos)}`
+          ].join('\n'));
+        }
+
+        if (regularItems.length > 0) {
+          const regLines = regularItems.map((item, idx) => `${idx + 1}. ${item.name} - ${formatPHP(item.priceCentavos)}`);
+          sections.push([
+            `SOLD ITEMS (${regularItems.length}):`,
+            ...regLines
+          ].join('\n'));
+        }
+
+        return sections.join('\n\n');
+      }
+
+      function buildExpenseEntriesForReport(totals) {
+        const list = expenses.map((exp) => ({ name: exp.name, amountCentavos: exp.amountCentavos }));
+        if (totals.pendingExpenseCentavos > 0) {
+          list.push({
+            name: expenseNameInput.value.trim() || 'Other Expense',
+            amountCentavos: totals.pendingExpenseCentavos
+          });
+        }
+        return list;
+      }
+
+      function buildFullReportText(totals) {
+        const dateText = currentDateEl.textContent || setCurrentDate();
+        const listBody = items.length > 0
+          ? buildItemizedListText()
+          : 'SOLD ITEMS (0):\n(No items logged)';
+
+        const summaryLines = [
+          'QuickList POS — Daily Sales & Cash Tally',
+          `Date: ${dateText}`,
+          '',
+          listBody,
+          '',
+          'CASH SUMMARY:'
+        ];
+
+        if (totals.kuyaGrossCentavos > 0) {
+          summaryLines.push(`Kuya Group (-10%): ${formatPHP(totals.kuyaNetCentavos)}`);
+        }
+        if (totals.regularCentavos > 0 && totals.kuyaGrossCentavos > 0) {
+          summaryLines.push(`Sold Items:        ${formatPHP(totals.regularCentavos)}`);
+        }
+
+        summaryLines.push(
+          `Today's Sales:  ${formatPHP(totals.todayCentavos)}`,
+          `Previous Sales: ${formatPHP(totals.previousCentavos)}`,
+          `Expenses:       ${formatPHP(totals.expensesCentavos)}`
+        );
+
+        const expenseEntries = buildExpenseEntriesForReport(totals);
+        expenseEntries.forEach((exp, idx) => {
+          summaryLines.push(`  ${idx + 1}. ${exp.name} - ${formatPHP(exp.amountCentavos)}`);
+        });
+
+        summaryLines.push(
+          '------------------------',
+          `Available Cash: ${formatPHP(totals.availableCentavos)}`
+        );
+
+        if (totals.hasCashReceived) {
+          summaryLines.push(`Cash Received:  ${formatPHP(totals.cashReceivedCentavos)}`);
+          if (totals.changeCentavos >= 0) {
+            summaryLines.push(`Customer Change: ${formatPHP(totals.changeCentavos)}`);
+          } else {
+            summaryLines.push(`Balance Short:  ${formatPHP(Math.abs(totals.changeCentavos))}`);
+          }
+        }
+
+        return summaryLines.join('\n');
+      }
+
+      // --- Render UI ---
+      function createItemRow(item, index, isKuyaGroup) {
+        const { grossCentavos, netCentavos } = getItemPricing(item);
+        const li = document.createElement('li');
+        li.className = 'flex items-center justify-between gap-3 py-3 first:pt-1 last:pb-1 print-list-row';
+        li.dataset.itemId = String(item.id);
+
+        const left = document.createElement('div');
+        left.className = 'flex min-w-0 flex-1 items-center gap-2.5';
+
+        const numBadge = document.createElement('span');
+        numBadge.className = `tabular-nums inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-semibold print-reset-card ${isKuyaGroup ? 'bg-indigo-100 text-indigo-700' : 'bg-slate-100 text-slate-600'}`;
+        numBadge.textContent = `${index + 1}.`;
+
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'truncate text-sm font-medium text-slate-800 sm:text-base';
+        nameSpan.textContent = item.name;
+
+        left.append(numBadge, nameSpan);
+
+        const right = document.createElement('div');
+        right.className = 'flex shrink-0 items-center gap-2 sm:gap-3';
+
+        const priceBox = document.createElement('div');
+        priceBox.className = 'text-right tabular-nums';
+
+        if (isKuyaGroup) {
+          const origSpan = document.createElement('span');
+          origSpan.className = 'mr-1.5 text-xs text-slate-400 line-through';
+          origSpan.textContent = formatPHP(grossCentavos);
+          priceBox.appendChild(origSpan);
+        }
+
+        const priceSpan = document.createElement('span');
+        priceSpan.className = `text-sm font-semibold sm:text-base ${isKuyaGroup ? 'text-indigo-700' : 'text-slate-900'}`;
+        priceSpan.textContent = formatPHP(isKuyaGroup ? netCentavos : grossCentavos);
+        priceBox.appendChild(priceSpan);
+
+        const actions = document.createElement('div');
+        actions.className = 'no-print flex items-center gap-1.5';
+
+        const moveBtn = document.createElement('button');
+        moveBtn.type = 'button';
+        moveBtn.className = isKuyaGroup
+          ? 'move-item-btn inline-flex min-h-[34px] items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900'
+          : 'move-item-btn inline-flex min-h-[34px] items-center gap-1 rounded-lg border border-indigo-200 bg-indigo-50 px-2 py-1 text-xs font-medium text-indigo-700 transition-colors hover:bg-indigo-100';
+        moveBtn.setAttribute(
+          'aria-label',
+          isKuyaGroup ? `Move ${item.name} to Sold Items` : `Move ${item.name} to Kuya Discount Group`
+        );
+        moveBtn.dataset.id = String(item.id);
+        const moveLabel = document.createElement('span');
+        moveLabel.textContent = isKuyaGroup ? 'To Sold' : 'Kuya -10%';
+        moveBtn.appendChild(moveLabel);
+
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'edit-item-btn inline-flex min-h-[34px] items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700';
+        editBtn.setAttribute('aria-label', `Edit ${item.name}`);
+        editBtn.dataset.id = String(item.id);
+
+        const editIcon = document.createElement('i');
+        editIcon.setAttribute('data-lucide', 'pencil');
+        editIcon.className = 'h-3.5 w-3.5';
+        editIcon.setAttribute('aria-hidden', 'true');
+        const editLabel = document.createElement('span');
+        editLabel.className = 'hidden sm:inline';
+        editLabel.textContent = 'Edit';
+        editBtn.append(editIcon, editLabel);
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'delete-item-btn inline-flex min-h-[34px] items-center gap-1 rounded-lg border border-rose-200 bg-rose-50/70 px-2.5 py-1 text-xs font-medium text-rose-700 transition-colors hover:bg-rose-100';
+        delBtn.setAttribute('aria-label', `Delete ${item.name}`);
+        delBtn.dataset.id = String(item.id);
+
+        const delIcon = document.createElement('i');
+        delIcon.setAttribute('data-lucide', 'trash-2');
+        delIcon.className = 'h-3.5 w-3.5';
+        delIcon.setAttribute('aria-hidden', 'true');
+        const delLabel = document.createElement('span');
+        delLabel.className = 'hidden sm:inline';
+        delLabel.textContent = 'Delete';
+        delBtn.append(delIcon, delLabel);
+
+        actions.append(moveBtn, editBtn, delBtn);
+        right.append(priceBox, actions);
+        li.append(left, right);
+        return li;
+      }
+
+      function renderTallyAndPreview() {
+        const totals = computeTotals();
+
+        kuyaGrossDisplayEl.textContent = formatPHP(totals.kuyaGrossCentavos);
+        kuyaDiscountDisplayEl.textContent = `-${formatPHP(totals.kuyaDiscountCentavos)}`;
+        kuyaNetDisplayEl.textContent = formatPHP(totals.kuyaNetCentavos);
+        soldSubtotalDisplayEl.textContent = formatPHP(totals.regularCentavos);
+
+        if (totals.kuyaGrossCentavos > 0) {
+          tallyKuyaRowEl.classList.remove('hidden');
+          tallyKuyaRowEl.classList.add('flex');
+          tallyRegularRowEl.classList.remove('hidden');
+          tallyRegularRowEl.classList.add('flex');
+          tallyKuyaDisplayEl.textContent = formatPHP(totals.kuyaNetCentavos);
+          tallyRegularDisplayEl.textContent = formatPHP(totals.regularCentavos);
+        } else {
+          tallyKuyaRowEl.classList.add('hidden');
+          tallyKuyaRowEl.classList.remove('flex');
+          tallyRegularRowEl.classList.add('hidden');
+          tallyRegularRowEl.classList.remove('flex');
+        }
+
+        todayTotalDisplayEl.textContent = formatPHP(totals.todayCentavos);
+        expensesTotalDisplayEl.textContent = formatPHP(totals.expensesCentavos);
+        printPreviousSalesEl.textContent = formatPHP(totals.previousCentavos);
+        printExpensesEl.textContent = formatPHP(totals.expensesCentavos);
+        availableCashDisplayEl.textContent = formatPHP(totals.availableCentavos);
+
+        if (totals.availableCentavos < 0) {
+          availableCashBoxEl.className = 'rounded-2xl border border-rose-200 bg-rose-50/80 p-4 print-available-box';
+          availableCashDisplayEl.className = 'tabular-nums text-2xl font-bold tracking-tight text-rose-700';
+          formulaBreakdownEl.className = 'mt-2 border-t border-rose-200/80 pt-2 text-xs leading-relaxed text-rose-900 tabular-nums';
+        } else {
+          availableCashBoxEl.className = 'rounded-2xl border border-indigo-200 bg-indigo-50/70 p-4 print-available-box';
+          availableCashDisplayEl.className = 'tabular-nums text-2xl font-bold tracking-tight text-indigo-700';
+          formulaBreakdownEl.className = 'mt-2 border-t border-indigo-200/70 pt-2 text-xs leading-relaxed text-indigo-900/80 tabular-nums';
+        }
+
+        formulaBreakdownEl.textContent = `${formatPHP(totals.todayCentavos)} (Today) + ${formatPHP(totals.previousCentavos)} (Previous) − ${formatPHP(totals.expensesCentavos)} (Expenses) = ${formatPHP(totals.availableCentavos)}`;
+
+        // Customer Payment & Change (Sukli)
+        clearCashReceivedBtn.disabled = !totals.hasCashReceived;
+        printCashReceivedEl.textContent = formatPHP(totals.cashReceivedCentavos);
+
+        if (!totals.hasCashReceived) {
+          changeCalculatorBoxEl.classList.add('no-print');
+          changeResultBoxEl.className = 'mt-3 rounded-xl border border-slate-200 bg-white px-3.5 py-3 print-reset-card';
+          changeLabelEl.className = 'text-sm font-semibold text-slate-700';
+          changeLabelEl.textContent = 'Customer Change';
+          changeDisplayEl.className = 'tabular-nums text-xl font-bold text-slate-900';
+          changeDisplayEl.textContent = '₱0.00';
+          changeBreakdownEl.className = 'mt-1.5 text-xs text-slate-500 tabular-nums';
+          changeBreakdownEl.textContent = 'Enter cash or tap a bill above to calculate change.';
+        } else if (totals.changeCentavos >= 0) {
+          changeCalculatorBoxEl.classList.remove('no-print');
+          changeResultBoxEl.className = 'mt-3 rounded-xl border border-emerald-200 bg-emerald-50/80 px-3.5 py-3 print-reset-card';
+          changeLabelEl.className = 'text-sm font-semibold text-emerald-950';
+          changeLabelEl.textContent = 'Customer Change';
+          changeDisplayEl.className = 'tabular-nums text-xl font-bold text-emerald-700';
+          changeDisplayEl.textContent = formatPHP(totals.changeCentavos);
+          changeBreakdownEl.className = 'mt-1.5 text-xs text-emerald-900/90 tabular-nums';
+
+          let breakdown = `${formatPHP(totals.cashReceivedCentavos)} (Cash) − ${formatPHP(totals.todayCentavos)} (Today's Sales) = ${formatPHP(totals.changeCentavos)}`;
+          if (totals.changeCentavos > 0 && totals.previousCentavos < totals.changeCentavos) {
+            breakdown += ` · Note: Change needs ${formatPHP(totals.changeCentavos)} (Carry-over cash: ${formatPHP(totals.previousCentavos)})`;
+          }
+          changeBreakdownEl.textContent = breakdown;
+        } else {
+          changeCalculatorBoxEl.classList.remove('no-print');
+          const shortCentavos = Math.abs(totals.changeCentavos);
+          changeResultBoxEl.className = 'mt-3 rounded-xl border border-rose-200 bg-rose-50/80 px-3.5 py-3 print-reset-card';
+          changeLabelEl.className = 'text-sm font-semibold text-rose-950';
+          changeLabelEl.textContent = 'Balance Short';
+          changeDisplayEl.className = 'tabular-nums text-xl font-bold text-rose-700';
+          changeDisplayEl.textContent = formatPHP(shortCentavos);
+          changeBreakdownEl.className = 'mt-1.5 text-xs text-rose-900 tabular-nums';
+          changeBreakdownEl.textContent = `${formatPHP(totals.cashReceivedCentavos)} (Cash) − ${formatPHP(totals.todayCentavos)} (Today's Sales) = Short ${formatPHP(shortCentavos)}`;
+        }
+
+        textPreviewEl.textContent = buildFullReportText(totals);
+        saveLocalState();
+      }
+
+      function renderItems() {
+        const { kuyaItems, regularItems } = getPartitionedItems();
+
+        kuyaCountBadgeEl.textContent = `${kuyaItems.length} ${kuyaItems.length === 1 ? 'item' : 'items'}`;
+        clearKuyaBtn.disabled = kuyaItems.length === 0;
+
+        if (kuyaItems.length === 0) {
+          kuyaEmptyStateEl.classList.remove('hidden');
+          kuyaListEl.classList.add('hidden');
+          kuyaListEl.replaceChildren();
+        } else {
+          kuyaEmptyStateEl.classList.add('hidden');
+          kuyaListEl.classList.remove('hidden');
+          kuyaListEl.replaceChildren(...kuyaItems.map((item, idx) => createItemRow(item, idx, true)));
+        }
+
+        itemCountBadgeEl.textContent = `${regularItems.length} ${regularItems.length === 1 ? 'item' : 'items'}`;
+        clearAllBtn.disabled = regularItems.length === 0;
+
+        if (regularItems.length === 0) {
+          emptyStateEl.classList.remove('hidden');
+          itemsListEl.classList.add('hidden');
+          itemsListEl.replaceChildren();
+        } else {
+          emptyStateEl.classList.add('hidden');
+          itemsListEl.classList.remove('hidden');
+          itemsListEl.replaceChildren(...regularItems.map((item, idx) => createItemRow(item, idx, false)));
+        }
+
+        safeCreateIcons();
+        renderTallyAndPreview();
+      }
+
+      function renderExpenses() {
+        expenseCountBadgeEl.textContent = String(expenses.length);
+        clearExpensesBtn.disabled = expenses.length === 0;
+
+        if (expenses.length === 0) {
+          expensesListEl.classList.add('hidden');
+          expensesListEl.replaceChildren();
+        } else {
+          expensesListEl.classList.remove('hidden');
+          const nodes = expenses.map((exp, idx) => {
+            const li = document.createElement('li');
+            li.className = 'flex items-center justify-between gap-2 py-1.5 text-xs';
+
+            const left = document.createElement('div');
+            left.className = 'flex min-w-0 flex-1 items-center gap-2';
+
+            const numSpan = document.createElement('span');
+            numSpan.className = 'tabular-nums font-semibold text-slate-500';
+            numSpan.textContent = `${idx + 1}.`;
+
+            const nameSpan = document.createElement('span');
+            nameSpan.className = 'truncate font-medium text-slate-700';
+            nameSpan.textContent = exp.name;
+
+            left.append(numSpan, nameSpan);
+
+            const right = document.createElement('div');
+            right.className = 'flex shrink-0 items-center gap-2';
+
+            const amountSpan = document.createElement('span');
+            amountSpan.className = 'tabular-nums font-semibold text-rose-700';
+            amountSpan.textContent = formatPHP(exp.amountCentavos);
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'delete-expense-btn no-print inline-flex min-h-[26px] min-w-[26px] items-center justify-center rounded-lg border border-rose-200 bg-rose-50 px-1.5 text-xs font-semibold text-rose-700 transition-colors hover:bg-rose-100';
+            delBtn.setAttribute('aria-label', `Delete expense ${exp.name}`);
+            delBtn.dataset.id = String(exp.id);
+            delBtn.textContent = '×';
+
+            right.append(amountSpan, delBtn);
+            li.append(left, right);
+            return li;
+          });
+          expensesListEl.replaceChildren(...nodes);
+        }
+
+        renderTallyAndPreview();
+      }
+
+      // --- Event Handlers: Add Item ---
+      function submitNewItem(kuyaDiscount) {
+        interactedFields.add(itemNameInput);
+        interactedFields.add(itemPriceInput);
+        syncFieldState(itemNameInput, true);
+        syncFieldState(itemPriceInput, true);
+
+        const firstInvalid = [itemNameInput, itemPriceInput].find((el) => !el.validity.valid);
+        if (firstInvalid) {
+          firstInvalid.focus();
+          return;
+        }
+
+        const name = itemNameInput.value.trim();
+        const priceCentavos = Math.round(Number(itemPriceInput.value) * 100);
+
+        items = [
+          ...items,
+          { id: nextId++, name, priceCentavos, kuyaDiscount }
+        ];
+
+        itemForm.reset();
+        resetFieldValidation(itemNameInput);
+        resetFieldValidation(itemPriceInput);
+
+        renderItems();
+        itemNameInput.focus();
+        const addedNet = kuyaDiscount ? priceCentavos - Math.round(priceCentavos * 0.10) : priceCentavos;
+        showToast(
+          kuyaDiscount
+            ? `Added "${name}" to Kuya Group (${formatPHP(addedNet)} after -10%).`
+            : `Added "${name}" to Sold Items (${formatPHP(priceCentavos)}).`,
+          'success'
+        );
+      }
+
+      itemForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        submitNewItem(false);
+      });
+
+      addKuyaBtn.addEventListener('click', () => {
+        submitNewItem(true);
+      });
+
+      // --- Event Handlers: Item List Actions (Move, Edit & Delete) ---
+      function handleListClick(event, listEl) {
+        const moveBtn = event.target.closest('.move-item-btn');
+        if (moveBtn) {
+          const id = Number(moveBtn.dataset.id);
+          const idx = items.findIndex((item) => item.id === id);
+          if (idx === -1) return;
+
+          const targetItem = items[idx];
+          const nextKuya = !targetItem.kuyaDiscount;
+          items = items.with(idx, { ...targetItem, kuyaDiscount: nextKuya });
+          renderItems();
+
+          showToast(
+            nextKuya
+              ? `Moved "${targetItem.name}" to Kuya Discount Group (-10%).`
+              : `Moved "${targetItem.name}" to Sold Items.`,
+            'info'
+          );
+          return;
+        }
+
+        const editBtn = event.target.closest('.edit-item-btn');
+        if (editBtn) {
+          const id = Number(editBtn.dataset.id);
+          const targetItem = items.find((item) => item.id === id);
+          if (!targetItem) return;
+
+          editingId = id;
+          editNameInput.value = targetItem.name;
+          editPriceInput.value = (targetItem.priceCentavos / 100).toFixed(2);
+          editKuyaInput.checked = Boolean(targetItem.kuyaDiscount);
+          resetFieldValidation(editNameInput);
+          resetFieldValidation(editPriceInput);
+          editDialog.showModal();
+          editNameInput.focus();
+          editNameInput.select();
+          return;
+        }
+
+        const delBtn = event.target.closest('.delete-item-btn');
+        if (delBtn) {
+          const id = Number(delBtn.dataset.id);
+          const idx = items.findIndex((item) => item.id === id);
+          if (idx === -1) return;
+
+          const removed = items[idx];
+          items = items.toSpliced(idx, 1);
+          renderItems();
+
+          // Maintain logical keyboard focus after removing the focused button
+          const remainingBtns = listEl.querySelectorAll('.delete-item-btn');
+          if (remainingBtns.length > 0) {
+            remainingBtns[Math.min(idx, remainingBtns.length - 1)].focus();
+          } else {
+            itemNameInput.focus();
+          }
+
+          showToast(`Removed "${removed.name}".`, 'info');
+        }
+      }
+
+      kuyaListEl.addEventListener('click', (e) => handleListClick(e, kuyaListEl));
+      itemsListEl.addEventListener('click', (e) => handleListClick(e, itemsListEl));
+
+      // --- Event Handlers: Edit Item Modal ---
+      editForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        interactedFields.add(editNameInput);
+        interactedFields.add(editPriceInput);
+        syncFieldState(editNameInput, true);
+        syncFieldState(editPriceInput, true);
+
+        const firstInvalid = [editNameInput, editPriceInput].find((el) => !el.validity.valid);
+        if (firstInvalid) {
+          firstInvalid.focus();
+          return;
+        }
+
+        const updatedName = editNameInput.value.trim();
+        const updatedCentavos = Math.round(Number(editPriceInput.value) * 100);
+        const updatedKuya = Boolean(editKuyaInput.checked);
+        const targetIdx = items.findIndex((item) => item.id === editingId);
+
+        if (targetIdx !== -1) {
+          items = items.with(targetIdx, {
+            id: editingId,
+            name: updatedName,
+            priceCentavos: updatedCentavos,
+            kuyaDiscount: updatedKuya
+          });
+          renderItems();
+        }
+
+        editDialog.close('saved');
+      });
+
+      editCancelBtn.addEventListener('click', () => editDialog.close('cancel'));
+      editCloseXBtn.addEventListener('click', () => editDialog.close('cancel'));
+
+      editDialog.addEventListener('close', () => {
+        const result = editDialog.returnValue;
+        editDialog.returnValue = '';
+        editingId = null;
+        if (result === 'saved') {
+          showToast('Item updated.', 'success');
+        }
+      });
+
+      // --- Event Handlers: Clear & Import Confirmation Modals ---
+      function openConfirmDialog({ target, title, description, confirmLabel, confirmStyle = 'danger' }) {
+        clearTarget = target;
+        clearDialogTitle.textContent = title;
+        clearDialogDesc.textContent = description;
+        clearDialogConfirmBtn.textContent = confirmLabel;
+        clearDialogConfirmBtn.className = confirmStyle === 'primary'
+          ? 'inline-flex min-h-[44px] items-center justify-center rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700'
+          : 'inline-flex min-h-[44px] items-center justify-center rounded-xl bg-rose-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-rose-700';
+        clearDialog.showModal();
+      }
+
+      clearKuyaBtn.addEventListener('click', () => {
+        const { kuyaItems } = getPartitionedItems();
+        if (kuyaItems.length === 0) return;
+        openConfirmDialog({
+          target: 'kuya',
+          title: 'Clear Kuya Discount Group?',
+          description: `This will remove all ${kuyaItems.length} ${kuyaItems.length === 1 ? 'item' : 'items'} from the Kuya Discount Group. Regular Sold Items, Previous Sales, and Expenses will stay intact.`,
+          confirmLabel: 'Clear Group'
+        });
+      });
+
+      clearAllBtn.addEventListener('click', () => {
+        const { regularItems } = getPartitionedItems();
+        if (regularItems.length === 0) return;
+        openConfirmDialog({
+          target: 'sold',
+          title: 'Clear all sold items?',
+          description: `This will remove all ${regularItems.length} ${regularItems.length === 1 ? 'item' : 'items'} from Sold Items. Kuya Discount Group, Previous Sales, and Expenses will stay intact.`,
+          confirmLabel: 'Clear All Items'
+        });
+      });
+
+      clearDialog.addEventListener('close', () => {
+        const result = clearDialog.returnValue;
+        clearDialog.returnValue = '';
+        if (result === 'confirm') {
+          if (clearTarget === 'kuya') {
+            items = items.filter((item) => !item.kuyaDiscount);
+            renderItems();
+            itemNameInput.focus();
+            showToast('Kuya Discount Group cleared.', 'info');
+          } else if (clearTarget === 'expenses') {
+            expenses = [];
+            renderExpenses();
+            expenseNameInput.focus();
+            showToast('All logged expenses cleared.', 'info');
+          } else if (clearTarget === 'import') {
+            const imported = pendingImportData;
+            pendingImportData = null;
+            if (imported) applyImportedRecord(imported);
+          } else {
+            items = items.filter((item) => item.kuyaDiscount);
+            renderItems();
+            itemNameInput.focus();
+            showToast('All regular sold items cleared.', 'info');
+          }
+        } else if (clearTarget === 'import') {
+          pendingImportData = null;
+        }
+      });
+
+      // Fallback light-dismiss for browsers without native dialog closedby="any"
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const isOutside = (e, dialog) => {
+          const r = dialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+
+        for (const dialog of document.querySelectorAll('dialog[closedby="any"]')) {
+          let pressedOutside = false;
+          dialog.addEventListener('pointerdown', (e) => {
+            pressedOutside = isOutside(e, dialog);
+          });
+          dialog.addEventListener('pointerup', (e) => {
+            if (pressedOutside && isOutside(e, dialog)) {
+              dialog.close('');
+            }
+          });
+        }
+      }
+
+      // --- Event Handlers: Cash Tally, Customer Bill & Named Expenses ---
+      [previousSalesInput, expensesInput, expenseNameInput, cashReceivedInput].forEach((input) => {
+        input.addEventListener('input', () => {
+          syncFieldState(input);
+          renderTallyAndPreview();
+        });
+      });
+
+      document.querySelectorAll('.bill-preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const bill = btn.dataset.bill;
+          if (bill === 'exact') {
+            const { todayCentavos } = computeTotals();
+            cashReceivedInput.value = (todayCentavos / 100).toFixed(2);
+          } else {
+            cashReceivedInput.value = String(Number(bill));
+          }
+          resetFieldValidation(cashReceivedInput);
+          renderTallyAndPreview();
+        });
+      });
+
+      clearCashReceivedBtn.addEventListener('click', () => {
+        cashReceivedInput.value = '';
+        resetFieldValidation(cashReceivedInput);
+        renderTallyAndPreview();
+        cashReceivedInput.focus();
+      });
+
+      expenseForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        interactedFields.add(expenseNameInput);
+        interactedFields.add(expensesInput);
+        syncFieldState(expenseNameInput, true, true);
+        syncFieldState(expensesInput, true, true);
+
+        const firstInvalid = [expenseNameInput, expensesInput].find((el) => !el.validity.valid);
+        if (firstInvalid) {
+          firstInvalid.focus();
+          return;
+        }
+
+        const name = expenseNameInput.value.trim();
+        const amountCentavos = Math.round(Number(expensesInput.value) * 100);
+
+        expenses = [
+          ...expenses,
+          { id: nextExpenseId++, name, amountCentavos }
+        ];
+
+        expenseForm.reset();
+        resetFieldValidation(expenseNameInput);
+        resetFieldValidation(expensesInput);
+
+        renderExpenses();
+        expenseNameInput.focus();
+        showToast(`Added expense "${name}" (${formatPHP(amountCentavos)}).`, 'info');
+      });
+
+      expensesListEl.addEventListener('click', (event) => {
+        const delBtn = event.target.closest('.delete-expense-btn');
+        if (!delBtn) return;
+
+        const id = Number(delBtn.dataset.id);
+        const idx = expenses.findIndex((exp) => exp.id === id);
+        if (idx === -1) return;
+
+        const removed = expenses[idx];
+        expenses = expenses.toSpliced(idx, 1);
+        renderExpenses();
+
+        const remainingBtns = expensesListEl.querySelectorAll('.delete-expense-btn');
+        if (remainingBtns.length > 0) {
+          remainingBtns[Math.min(idx, remainingBtns.length - 1)].focus();
+        } else {
+          expenseNameInput.focus();
+        }
+
+        showToast(`Removed expense "${removed.name}".`, 'info');
+      });
+
+      clearExpensesBtn.addEventListener('click', () => {
+        if (expenses.length === 0) return;
+        openConfirmDialog({
+          target: 'expenses',
+          title: 'Clear all logged expenses?',
+          description: `This will remove all ${expenses.length} logged ${expenses.length === 1 ? 'expense' : 'expenses'} from Daily Cash Tally.`,
+          confirmLabel: 'Clear Expenses'
+        });
+      });
+
+      // --- Export & Import JSON Records ---
+      function buildExportPayload() {
+        const { isoDate, displayDate } = getFormattedCurrentDate();
+        return {
+          app: 'QuickList POS & Daily Cash Tally',
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          dateIso: isoDate,
+          dateDisplay: displayDate,
+          items: items.map(({ name, priceCentavos, kuyaDiscount }) => ({
+            name,
+            priceCentavos,
+            kuyaDiscount: Boolean(kuyaDiscount)
+          })),
+          previousSales: previousSalesInput.value.trim(),
+          cashReceived: cashReceivedInput.value.trim(),
+          expenses: expenses.map(({ name, amountCentavos }) => ({
+            name,
+            amountCentavos
+          })),
+          pendingExpense: {
+            name: expenseNameInput.value.trim(),
+            amount: expensesInput.value.trim()
+          }
+        };
+      }
+
+      function validateAndNormalizeImport(raw) {
+        if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+          throw new Error('Invalid record structure');
+        }
+        if (!Array.isArray(raw.items) || !Array.isArray(raw.expenses)) {
+          throw new Error('Missing items or expenses arrays');
+        }
+
+        const normalizedItems = [];
+        for (const entry of raw.items) {
+          if (!entry || typeof entry !== 'object') throw new Error('Invalid item entry');
+          const name = typeof entry.name === 'string' ? entry.name.trim().slice(0, 80) : '';
+          let priceCentavos = Number.isInteger(entry.priceCentavos)
+            ? entry.priceCentavos
+            : (typeof entry.price === 'number' && Number.isFinite(entry.price) ? Math.round(entry.price * 100) : NaN);
+          if (!name || !Number.isFinite(priceCentavos) || priceCentavos <= 0) {
+            throw new Error('Invalid item name or price');
+          }
+          normalizedItems.push({
+            name,
+            priceCentavos,
+            kuyaDiscount: Boolean(entry.kuyaDiscount)
+          });
+        }
+
+        const normalizedExpenses = [];
+        for (const entry of raw.expenses) {
+          if (!entry || typeof entry !== 'object') throw new Error('Invalid expense entry');
+          const name = typeof entry.name === 'string' ? entry.name.trim().slice(0, 80) : '';
+          let amountCentavos = Number.isInteger(entry.amountCentavos)
+            ? entry.amountCentavos
+            : (typeof entry.amount === 'number' && Number.isFinite(entry.amount) ? Math.round(entry.amount * 100) : NaN);
+          if (!name || !Number.isFinite(amountCentavos) || amountCentavos <= 0) {
+            throw new Error('Invalid expense name or amount');
+          }
+          normalizedExpenses.push({ name, amountCentavos });
+        }
+
+        let previousSales = '';
+        if (raw.previousSales !== undefined && raw.previousSales !== null && String(raw.previousSales).trim() !== '') {
+          const prevNum = Number(raw.previousSales);
+          if (!Number.isFinite(prevNum) || prevNum < 0) {
+            throw new Error('Invalid previousSales value');
+          }
+          previousSales = String(raw.previousSales).trim();
+        }
+
+        let cashReceived = '';
+        if (raw.cashReceived !== undefined && raw.cashReceived !== null && String(raw.cashReceived).trim() !== '') {
+          const cashNum = Number(raw.cashReceived);
+          if (!Number.isFinite(cashNum) || cashNum < 0) {
+            throw new Error('Invalid cashReceived value');
+          }
+          cashReceived = String(raw.cashReceived).trim();
+        }
+
+        let pendingExpenseName = '';
+        let pendingExpenseAmount = '';
+        if (raw.pendingExpense && typeof raw.pendingExpense === 'object') {
+          if (typeof raw.pendingExpense.name === 'string') {
+            pendingExpenseName = raw.pendingExpense.name.trim().slice(0, 80);
+          }
+          if (raw.pendingExpense.amount !== undefined && String(raw.pendingExpense.amount).trim() !== '') {
+            const amtNum = Number(raw.pendingExpense.amount);
+            if (!Number.isFinite(amtNum) || amtNum < 0) {
+              throw new Error('Invalid pending expense amount');
+            }
+            pendingExpenseAmount = String(raw.pendingExpense.amount).trim();
+          }
+        }
+
+        return {
+          items: normalizedItems,
+          expenses: normalizedExpenses,
+          previousSales,
+          cashReceived,
+          pendingExpenseName,
+          pendingExpenseAmount
+        };
+      }
+
+      function applyImportedRecord(data) {
+        nextId = 1;
+        nextExpenseId = 1;
+
+        items = data.items.map((item) => ({
+          id: nextId++,
+          name: item.name,
+          priceCentavos: item.priceCentavos,
+          kuyaDiscount: item.kuyaDiscount
+        }));
+
+        expenses = data.expenses.map((exp) => ({
+          id: nextExpenseId++,
+          name: exp.name,
+          amountCentavos: exp.amountCentavos
+        }));
+
+        previousSalesInput.value = data.previousSales;
+        cashReceivedInput.value = data.cashReceived;
+        expenseNameInput.value = data.pendingExpenseName;
+        expensesInput.value = data.pendingExpenseAmount;
+
+        [itemNameInput, itemPriceInput, previousSalesInput, cashReceivedInput, expenseNameInput, expensesInput].forEach(resetFieldValidation);
+
+        renderItems();
+        renderExpenses();
+
+        showToast(
+          `Imported ${items.length} ${items.length === 1 ? 'item' : 'items'} and ${expenses.length} ${expenses.length === 1 ? 'expense' : 'expenses'}.`,
+          'success'
+        );
+      }
+
+      exportRecordBtn.addEventListener('click', () => {
+        const payload = buildExportPayload();
+        const filename = `quicklist-pos-${payload.dateIso}.json`;
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(`Exported record to ${filename}.`, 'success');
+      });
+
+      importRecordBtn.addEventListener('click', () => {
+        importFileInput.click();
+      });
+
+      importFileInput.addEventListener('change', async () => {
+        const file = importFileInput.files?.[0];
+        importFileInput.value = '';
+        if (!file) return;
+
+        try {
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          const normalized = validateAndNormalizeImport(parsed);
+
+          const hasExistingData =
+            items.length > 0 ||
+            expenses.length > 0 ||
+            previousSalesInput.value.trim() !== '' ||
+            cashReceivedInput.value.trim() !== '' ||
+            expensesInput.value.trim() !== '';
+
+          if (hasExistingData) {
+            pendingImportData = normalized;
+            openConfirmDialog({
+              target: 'import',
+              title: 'Replace current records with imported file?',
+              description: `This will load ${normalized.items.length} ${normalized.items.length === 1 ? 'item' : 'items'} and ${normalized.expenses.length} ${normalized.expenses.length === 1 ? 'expense' : 'expenses'} from "${file.name}", replacing your current entries.`,
+              confirmLabel: 'Replace Records',
+              confirmStyle: 'primary'
+            });
+          } else {
+            applyImportedRecord(normalized);
+          }
+        } catch {
+          showToast('Invalid record file. Please select a valid QuickList POS JSON export.', 'error');
+        }
+      });
+
+      // --- Linked Data Folder & Auto-Read / Auto-Save Helpers ---
+      function supportsDirectoryPicker() {
+        return typeof window.showDirectoryPicker === 'function';
+      }
+
+      function hasAnyEncodedData() {
+        return (
+          items.length > 0 ||
+          expenses.length > 0 ||
+          previousSalesInput.value.trim() !== '' ||
+          cashReceivedInput.value.trim() !== '' ||
+          expensesInput.value.trim() !== ''
+        );
+      }
+
+      function formatShortTime(date = new Date()) {
+        return new Intl.DateTimeFormat('en-PH', {
+          hour: 'numeric',
+          minute: '2-digit',
+          second: '2-digit'
+        }).format(date);
+      }
+
+      function updateFolderStatusUI(lastSyncTime = '') {
+        reconnectFolderBtn.classList.add('hidden');
+        reconnectFolderBtn.classList.remove('inline-flex');
+        readFolderBtn.classList.add('hidden');
+        readFolderBtn.classList.remove('inline-flex');
+        unlinkFolderBtn.classList.add('hidden');
+        unlinkFolderBtn.classList.remove('inline-flex');
+
+        if (linkedDirHandle && linkedFolderState === 'connected') {
+          autosaveStatusBadgeEl.className = 'inline-flex items-center rounded-full bg-emerald-50/80 border border-emerald-200 px-2 py-0.5 text-[11px] font-semibold text-emerald-700';
+          autosaveStatusBadgeEl.textContent = lastSyncTime ? `Synced ${lastSyncTime}` : 'Folder Synced';
+          folderStatusTextEl.textContent = `Linked folder: "${linkedDirHandle.name}" · Auto-saving and reading ${FOLDER_RECORD_FILENAME} across refreshes.`;
+          readFolderBtn.classList.remove('hidden');
+          readFolderBtn.classList.add('inline-flex');
+          unlinkFolderBtn.classList.remove('hidden');
+          unlinkFolderBtn.classList.add('inline-flex');
+          return;
+        }
+
+        if (linkedDirHandle && linkedFolderState === 'needs-reconnect') {
+          autosaveStatusBadgeEl.className = 'inline-flex items-center rounded-full bg-indigo-50 border border-indigo-200 px-2 py-0.5 text-[11px] font-semibold text-indigo-700';
+          autosaveStatusBadgeEl.textContent = 'Auto-Save On';
+          folderStatusTextEl.textContent = `Saved folder: "${linkedDirHandle.name}". Your encoded data stayed loaded — tap Reconnect Folder to resume auto-syncing ${FOLDER_RECORD_FILENAME}.`;
+          reconnectFolderBtn.classList.remove('hidden');
+          reconnectFolderBtn.classList.add('inline-flex');
+          unlinkFolderBtn.classList.remove('hidden');
+          unlinkFolderBtn.classList.add('inline-flex');
+          return;
+        }
+
+        autosaveStatusBadgeEl.className = 'inline-flex items-center rounded-full bg-emerald-50/80 border border-emerald-200 px-2 py-0.5 text-[11px] font-semibold text-emerald-700';
+        autosaveStatusBadgeEl.textContent = 'Auto-Save On';
+
+        if (fallbackFolderLabel) {
+          folderStatusTextEl.textContent = `Last located folder: "${fallbackFolderLabel}". Your encoded data stays saved in browser storage on refresh; use Set / Locate Folder to load a folder backup anytime.`;
+          unlinkFolderBtn.classList.remove('hidden');
+          unlinkFolderBtn.classList.add('inline-flex');
+        } else if (supportsDirectoryPicker()) {
+          folderStatusTextEl.textContent = `Encoded data stays saved automatically on refresh. Click Set / Locate Folder to auto-save and auto-read ${FOLDER_RECORD_FILENAME} from a folder.`;
+        } else {
+          folderStatusTextEl.textContent = `Encoded data stays saved automatically in this browser on refresh. Tap Set / Locate Folder to load a backup from your phone's folder (direct folder auto-write requires Desktop Chrome/Edge over HTTPS/localhost).`;
+        }
+      }
+
+      async function writeRecordToLinkedFolder(payload) {
+        if (!linkedDirHandle || linkedFolderState !== 'connected') return false;
+        try {
+          const fileHandle = await linkedDirHandle.getFileHandle(FOLDER_RECORD_FILENAME, { create: true });
+          const writable = await fileHandle.createWritable();
+          await writable.write(JSON.stringify(payload, null, 2));
+          await writable.close();
+          updateFolderStatusUI(formatShortTime());
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      function scheduleFolderSync(payload) {
+        if (!linkedDirHandle || linkedFolderState !== 'connected') return;
+        clearTimeout(folderWriteTimer);
+        folderWriteTimer = setTimeout(() => {
+          writeRecordToLinkedFolder(payload);
+        }, 250);
+      }
+
+      async function readRecordFromLinkedFolder({ silentIfMissing = false, promptIfOccupied = true } = {}) {
+        if (!linkedDirHandle || linkedFolderState !== 'connected') return false;
+        try {
+          const fileHandle = await linkedDirHandle.getFileHandle(FOLDER_RECORD_FILENAME);
+          const file = await fileHandle.getFile();
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          const normalized = validateAndNormalizeImport(parsed);
+          const fileTimestamp = typeof parsed.exportedAt === 'string' ? parsed.exportedAt : '';
+
+          if (promptIfOccupied && hasAnyEncodedData()) {
+            pendingImportData = normalized;
+            openConfirmDialog({
+              target: 'import',
+              title: `Load record from "${linkedDirHandle.name}"?`,
+              description: `Found ${FOLDER_RECORD_FILENAME} (${normalized.items.length} ${normalized.items.length === 1 ? 'item' : 'items'}, ${normalized.expenses.length} ${normalized.expenses.length === 1 ? 'expense' : 'expenses'}). Replace your current screen entries with this folder record?`,
+              confirmLabel: 'Load Folder Record',
+              confirmStyle: 'primary'
+            });
+            return true;
+          }
+
+          if (!promptIfOccupied && hasAnyEncodedData() && lastLoadedExportedAt && fileTimestamp && fileTimestamp <= lastLoadedExportedAt) {
+            // Local auto-saved state is already up-to-date or newer
+            updateFolderStatusUI();
+            return true;
+          }
+
+          applyStateQuietly(normalized, fileTimestamp);
+          [itemNameInput, itemPriceInput, previousSalesInput, cashReceivedInput, expenseNameInput, expensesInput].forEach(resetFieldValidation);
+          renderItems();
+          renderExpenses();
+          updateFolderStatusUI(formatShortTime());
+          showToast(`Loaded record from "${linkedDirHandle.name}/${FOLDER_RECORD_FILENAME}".`, 'success');
+          return true;
+        } catch (err) {
+          if (err && err.name === 'NotFoundError') {
+            if (!silentIfMissing) {
+              showToast(`No ${FOLDER_RECORD_FILENAME} found yet in "${linkedDirHandle.name}".`, 'info');
+            }
+            return false;
+          }
+          if (!silentIfMissing) {
+            showToast(`Could not read ${FOLDER_RECORD_FILENAME} from "${linkedDirHandle.name}".`, 'error');
+          }
+          return false;
+        }
+      }
+
+      async function restoreLinkedFolderOnLoad() {
+        if (!supportsDirectoryPicker()) {
+          updateFolderStatusUI();
+          return;
+        }
+        const savedHandle = await idbGet('data_folder_handle');
+        if (!savedHandle || typeof savedHandle.queryPermission !== 'function') {
+          updateFolderStatusUI();
+          return;
+        }
+        try {
+          const perm = await savedHandle.queryPermission({ mode: 'readwrite' });
+          if (perm === 'granted') {
+            linkedDirHandle = savedHandle;
+            linkedFolderState = 'connected';
+            updateFolderStatusUI();
+            await readRecordFromLinkedFolder({ silentIfMissing: true, promptIfOccupied: false });
+          } else if (perm === 'prompt') {
+            linkedDirHandle = savedHandle;
+            linkedFolderState = 'needs-reconnect';
+            updateFolderStatusUI();
+          } else {
+            await idbDelete('data_folder_handle');
+            linkedDirHandle = null;
+            linkedFolderState = 'none';
+            updateFolderStatusUI();
+          }
+        } catch {
+          updateFolderStatusUI();
+        }
+      }
+
+      setFolderBtn.addEventListener('click', async () => {
+        if (supportsDirectoryPicker()) {
+          try {
+            const handle = await window.showDirectoryPicker({
+              id: 'quicklist-pos-data',
+              mode: 'readwrite'
+            });
+            linkedDirHandle = handle;
+            linkedFolderState = 'connected';
+            await idbSet('data_folder_handle', handle);
+            updateFolderStatusUI();
+
+            const foundExisting = await readRecordFromLinkedFolder({ silentIfMissing: true, promptIfOccupied: true });
+            if (!foundExisting) {
+              const saved = await writeRecordToLinkedFolder(buildExportPayload());
+              showToast(
+                saved
+                  ? `Linked folder "${handle.name}" — auto-saving ${FOLDER_RECORD_FILENAME}.`
+                  : `Linked folder "${handle.name}".`,
+                'success'
+              );
+            }
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+            showToast('Could not open folder picker. Using browser auto-save instead.', 'error');
+          }
+          return;
+        }
+
+        // Fallback for Android Chrome / file:// where showDirectoryPicker is unavailable
+        importFolderInput.click();
+      });
+
+      importFolderInput.addEventListener('change', async () => {
+        const files = Array.from(importFolderInput.files || []);
+        importFolderInput.value = '';
+        if (files.length === 0) return;
+
+        const firstRel = files[0].webkitRelativePath || '';
+        const folderName = firstRel.includes('/') ? firstRel.split('/')[0] : 'Selected Folder';
+        fallbackFolderLabel = folderName;
+        try {
+          localStorage.setItem(FOLDER_LABEL_KEY, folderName);
+        } catch {
+          // ignore
+        }
+        updateFolderStatusUI();
+
+        const jsonFiles = files.filter((f) => f.name.toLowerCase().endsWith('.json'));
+        const exactFile = jsonFiles.find((f) => f.name.toLowerCase() === FOLDER_RECORD_FILENAME);
+        const targetFile = exactFile || jsonFiles
+          .filter((f) => f.name.toLowerCase().startsWith('quicklist-pos'))
+          .sort((a, b) => b.lastModified - a.lastModified)[0] || jsonFiles.sort((a, b) => b.lastModified - a.lastModified)[0];
+
+        if (!targetFile) {
+          showToast(`No QuickList POS JSON record found in "${folderName}". Your current data stays auto-saved on refresh.`, 'info');
+          return;
+        }
+
+        try {
+          const text = await targetFile.text();
+          const parsed = JSON.parse(text);
+          const normalized = validateAndNormalizeImport(parsed);
+
+          if (hasAnyEncodedData()) {
+            pendingImportData = normalized;
+            openConfirmDialog({
+              target: 'import',
+              title: `Load record from "${folderName}"?`,
+              description: `Found "${targetFile.name}" (${normalized.items.length} ${normalized.items.length === 1 ? 'item' : 'items'}, ${normalized.expenses.length} ${normalized.expenses.length === 1 ? 'expense' : 'expenses'}). Replace your current entries?`,
+              confirmLabel: 'Replace Records',
+              confirmStyle: 'primary'
+            });
+          } else {
+            applyImportedRecord(normalized);
+          }
+        } catch {
+          showToast(`Could not read a valid record from "${folderName}".`, 'error');
+        }
+      });
+
+      reconnectFolderBtn.addEventListener('click', async () => {
+        if (!linkedDirHandle || typeof linkedDirHandle.requestPermission !== 'function') return;
+        try {
+          const perm = await linkedDirHandle.requestPermission({ mode: 'readwrite' });
+          if (perm === 'granted') {
+            linkedFolderState = 'connected';
+            updateFolderStatusUI();
+            const found = await readRecordFromLinkedFolder({ silentIfMissing: true, promptIfOccupied: false });
+            if (!found) {
+              await writeRecordToLinkedFolder(buildExportPayload());
+              showToast(`Reconnected folder "${linkedDirHandle.name}".`, 'success');
+            }
+          } else {
+            showToast('Folder permission was not granted. Browser auto-save remains active.', 'info');
+          }
+        } catch {
+          showToast('Could not reconnect folder. Try Set / Locate Folder again.', 'error');
+        }
+      });
+
+      readFolderBtn.addEventListener('click', async () => {
+        await readRecordFromLinkedFolder({ silentIfMissing: false, promptIfOccupied: true });
+      });
+
+      unlinkFolderBtn.addEventListener('click', async () => {
+        clearTimeout(folderWriteTimer);
+        linkedDirHandle = null;
+        linkedFolderState = 'none';
+        fallbackFolderLabel = '';
+        await idbDelete('data_folder_handle');
+        try {
+          localStorage.removeItem(FOLDER_LABEL_KEY);
+        } catch {
+          // ignore
+        }
+        updateFolderStatusUI();
+        showToast('Folder unlinked. Browser auto-save remains active.', 'info');
+      });
+
+      // --- Event Handlers: Export Actions ---
+      copyListBtn.addEventListener('click', async () => {
+        if (items.length === 0) {
+          showToast('No items in the list to copy yet.', 'info');
+          return;
+        }
+        const ok = await copyText(buildItemizedListText());
+        if (ok) {
+          showToast('Itemized list copied to clipboard.', 'success');
+        } else {
+          showToast('Could not access clipboard. Please copy manually.', 'error');
+        }
+      });
+
+      copyReportBtn.addEventListener('click', async () => {
+        const report = buildFullReportText(computeTotals());
+        const ok = await copyText(report);
+        if (ok) {
+          showToast('Full daily cash report copied to clipboard.', 'success');
+        } else {
+          showToast('Could not access clipboard. Please copy manually.', 'error');
+        }
+      });
+
+      printBtn.addEventListener('click', () => {
+        setCurrentDate();
+        renderTallyAndPreview();
+        window.print();
+      });
+
+      // --- Initialize App ---
+      async function hydratePersistentStorage(restoredFromLocalStorage) {
+        if (!restoredFromLocalStorage) {
+          const savedRecord = await idbGet('latest_record');
+          if (savedRecord) {
+            try {
+              const normalized = validateAndNormalizeImport(savedRecord);
+              applyStateQuietly(normalized, typeof savedRecord.exportedAt === 'string' ? savedRecord.exportedAt : '');
+              renderItems();
+              renderExpenses();
+            } catch {
+              // ignore corrupt record
+            }
+          }
+        }
+
+        isHydrating = false;
+
+        if (navigator.storage && typeof navigator.storage.persist === 'function') {
+          navigator.storage.persist().catch(() => {});
+        }
+
+        await restoreLinkedFolderOnLoad();
+      }
+
+      function init() {
+        isHydrating = true;
+        setCurrentDate();
+        // Start completely empty unless restoring user's own local saved state
+        const restored = loadLocalState();
+        if (!restored) {
+          previousSalesInput.value = '';
+          cashReceivedInput.value = '';
+          expenseNameInput.value = '';
+          expensesInput.value = '';
+        }
+        renderItems();
+        renderExpenses();
+        updateFolderStatusUI();
+        safeCreateIcons();
+        hydratePersistentStorage(restored);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+
+      window.addEventListener('load', safeCreateIcons);
+    })();
+  </script>
+</body>
+</html>

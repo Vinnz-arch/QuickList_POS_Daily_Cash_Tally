@@ -1,0 +1,1 @@
+# QuickList_POS_Daily_Cash_Tally
